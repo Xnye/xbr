@@ -2,7 +2,7 @@
  "meta": {
   "version": 1,
   "lesson_count": 48,
-  "item_count": 794,
+  "item_count": 787,
   "note": "中翻日练习：课文原句按考点打包，课内按体量由简到难分三档。",
   "tiers": [
    {
@@ -25,11 +25,6 @@
  "lessons": {
   "1": {
    "points": [
-    {
-     "id": "L1_G0_ZERO",
-     "pattern": "Ø が · 零主语",
-     "category": "认知地基"
-    },
     {
      "id": "L1_G86",
      "pattern": "～は～",
@@ -56,10 +51,10 @@
      "category": "助词"
     }
    ],
-   "point_count": 6,
-   "item_count": 14,
+   "point_count": 5,
+   "item_count": 13,
    "tier_counts": [
-    6,
+    5,
     4,
     4
    ],
@@ -79,20 +74,6 @@
     },
     {
      "tier": 1,
-     "zh": "房间里有桌子。",
-     "jp": "部屋に　机が　あります。",
-     "jp_ruby": "<ruby>部屋<rt>へや</rt></ruby>に　<ruby>机<rt>つくえ</rt></ruby>が　あります。",
-     "romaji": "heya ni tsukue ga arimasu.",
-     "point": "Ø が · 零主语",
-     "point_id": "L1_G0_ZERO",
-     "category": "认知地基",
-     "src": "第4课 基本课文 1",
-     "xid": "l4_b1",
-     "id": "l1_t02",
-     "chars": 9
-    },
-    {
-     "tier": 1,
      "zh": "小李是中国人。",
      "jp": "李さんは　中国人です。",
      "jp_ruby": "<ruby>李<rt>り</rt></ruby>さんは　<ruby>中国人<rt>ちゅうごくじん</rt></ruby>です。",
@@ -102,7 +83,7 @@
      "category": "助词",
      "src": "基本课文 1",
      "xid": "l1_b1",
-     "id": "l1_t03",
+     "id": "l1_t02",
      "chars": 9
     },
     {
@@ -115,7 +96,7 @@
      "point_id": "L1_G96",
      "category": "疑问与语气",
      "src": "基础会话 B",
-     "id": "l1_t04",
+     "id": "l1_t03",
      "chars": 9
     },
     {
@@ -129,7 +110,7 @@
      "category": "疑问与语气",
      "src": "基本课文 3",
      "xid": "l1_b3",
-     "id": "l1_t05",
+     "id": "l1_t04",
      "chars": 10
     },
     {
@@ -142,7 +123,7 @@
      "point_id": "L1_G97",
      "category": "否定与变形",
      "src": "应用课文",
-     "id": "l1_t06",
+     "id": "l1_t05",
      "chars": 11
     },
     {
@@ -155,7 +136,7 @@
      "point_id": "L1_G82",
      "category": "助词",
      "src": "应用课文",
-     "id": "l1_t07",
+     "id": "l1_t06",
      "chars": 12
     },
     {
@@ -168,7 +149,7 @@
      "point_id": "L1_G86",
      "category": "助词",
      "src": "基础会话 A",
-     "id": "l1_t08",
+     "id": "l1_t07",
      "chars": 12
     },
     {
@@ -182,7 +163,7 @@
      "category": "句型骨架",
      "src": "基本课文 4",
      "xid": "l1_b4",
-     "id": "l1_t09",
+     "id": "l1_t08",
      "chars": 13
     },
     {
@@ -196,7 +177,7 @@
      "category": "否定与变形",
      "src": "基本课文 2",
      "xid": "l1_b2",
-     "id": "l1_t10",
+     "id": "l1_t09",
      "chars": 13
     },
     {
@@ -209,7 +190,7 @@
      "point_id": "L1_G96",
      "category": "疑问与语气",
      "src": "基础会话 D",
-     "id": "l1_t11",
+     "id": "l1_t10",
      "chars": 14
     },
     {
@@ -222,7 +203,7 @@
      "point_id": "L1_G86",
      "category": "助词",
      "src": "应用课文",
-     "id": "l1_t12",
+     "id": "l1_t11",
      "chars": 14
     },
     {
@@ -235,7 +216,7 @@
      "point_id": "L1_G97",
      "category": "否定与变形",
      "src": "基础会话 B",
-     "id": "l1_t13",
+     "id": "l1_t12",
      "chars": 17
     },
     {
@@ -248,7 +229,7 @@
      "point_id": "L1_G0_ZERO",
      "category": "认知地基",
      "src": "应用课文",
-     "id": "l1_t14",
+     "id": "l1_t13",
      "chars": 19
     }
    ]
@@ -521,11 +502,11 @@
     }
    ],
    "point_count": 7,
-   "item_count": 21,
+   "item_count": 18,
    "tier_counts": [
-    8,
     7,
-    6
+    6,
+    5
    ],
    "items": [
     {
@@ -569,19 +550,6 @@
     },
     {
      "tier": 1,
-     "zh": "我家在横滨。",
-     "jp": "私の　家は　横浜です。",
-     "jp_ruby": "<ruby>私<rt>わたし</rt></ruby>の　<ruby>家<rt>いえ</rt></ruby>は　<ruby>横浜<rt>よこはま</rt></ruby>です。",
-     "romaji": "watashi no ie wa yokohama desu.",
-     "point": "～は[场所名]です",
-     "point_id": "L3_G94",
-     "category": "场所与存在",
-     "src": "第4课 应用课文",
-     "id": "l3_t04",
-     "chars": 8
-    },
-    {
-     "tier": 1,
      "zh": "书店在哪里？",
      "jp": "本屋は　どこですか。",
      "jp_ruby": "<ruby>本屋<rt>ほんや</rt></ruby>は　どこですか。",
@@ -590,7 +558,7 @@
      "point_id": "L3_G64",
      "category": "疑问与语气",
      "src": "应用课文",
-     "id": "l3_t05",
+     "id": "l3_t04",
      "chars": 8
     },
     {
@@ -604,7 +572,7 @@
      "category": "场所与存在",
      "src": "基本课文 1",
      "xid": "l3_b1",
-     "id": "l3_t06",
+     "id": "l3_t05",
      "chars": 9
     },
     {
@@ -617,7 +585,7 @@
      "point_id": "L3_G31",
      "category": "指示与称谓",
      "src": "基础会话 A（问）",
-     "id": "l3_t07",
+     "id": "l3_t06",
      "chars": 9
     },
     {
@@ -630,7 +598,7 @@
      "point_id": "L3_G31",
      "category": "指示与称谓",
      "src": "补充例句（介绍他人）",
-     "id": "l3_t08",
+     "id": "l3_t07",
      "chars": 9
     },
     {
@@ -643,7 +611,7 @@
      "point_id": "L3_G7",
      "category": "数量与程度",
      "src": "基础会话 C",
-     "id": "l3_t09",
+     "id": "l3_t08",
      "chars": 9
     },
     {
@@ -656,7 +624,7 @@
      "point_id": "L3_G113",
      "category": "助词",
      "src": "基础会话 C",
-     "id": "l3_t10",
+     "id": "l3_t09",
      "chars": 10
     },
     {
@@ -669,7 +637,7 @@
      "point_id": "L3_G7",
      "category": "数量与程度",
      "src": "基础会话 C（答句）",
-     "id": "l3_t11",
+     "id": "l3_t10",
      "chars": 10
     },
     {
@@ -682,21 +650,7 @@
      "point_id": "L3_G30",
      "category": "场所与存在",
      "src": "应用课文",
-     "id": "l3_t12",
-     "chars": 11
-    },
-    {
-     "tier": 2,
-     "zh": "小卖部在车站的外边。",
-     "jp": "売店は　駅の　外に　あります。",
-     "jp_ruby": "<ruby>売店<rt>ばいてん</rt></ruby>は　<ruby>駅<rt>えき</rt></ruby>の　<ruby>外<rt>そと</rt></ruby>に　あります。",
-     "romaji": "baiten wa eki no soto ni arimasu.",
-     "point": "～は[场所名]です",
-     "point_id": "L3_G94",
-     "category": "场所与存在",
-     "src": "第4课 基本课文 3",
-     "xid": "l4_b3",
-     "id": "l3_t13",
+     "id": "l3_t11",
      "chars": 11
     },
     {
@@ -709,7 +663,7 @@
      "point_id": "L3_G113",
      "category": "助词",
      "src": "应用课文",
-     "id": "l3_t14",
+     "id": "l3_t12",
      "chars": 11
     },
     {
@@ -723,7 +677,7 @@
      "category": "场所与存在",
      "src": "基本课文 2",
      "xid": "l3_b2",
-     "id": "l3_t15",
+     "id": "l3_t13",
      "chars": 12
     },
     {
@@ -737,7 +691,7 @@
      "category": "助词",
      "src": "基本课文 3",
      "xid": "l3_b3",
-     "id": "l3_t16",
+     "id": "l3_t14",
      "chars": 13
     },
     {
@@ -750,7 +704,7 @@
      "point_id": "L3_G30",
      "category": "场所与存在",
      "src": "应用课文",
-     "id": "l3_t17",
+     "id": "l3_t15",
      "chars": 13
     },
     {
@@ -763,21 +717,8 @@
      "point_id": "L3_G52",
      "category": "疑问与语气",
      "src": "基础会话 B",
-     "id": "l3_t18",
+     "id": "l3_t16",
      "chars": 14
-    },
-    {
-     "tier": 3,
-     "zh": "小野女士的家在哪儿？",
-     "jp": "小野さんの　家は　どこに　ありますか。",
-     "jp_ruby": "<ruby>小野<rt>おの</rt></ruby>さんの　<ruby>家<rt>いえ</rt></ruby>は　どこに　ありますか。",
-     "romaji": "ono san no ie wa doko ni arimasu ka.",
-     "point": "(～は)どこ／どちらですか",
-     "point_id": "L3_G64",
-     "category": "疑问与语气",
-     "src": "第4课 基础会话 C",
-     "id": "l3_t19",
-     "chars": 15
     },
     {
      "tier": 3,
@@ -790,7 +731,7 @@
      "category": "疑问与语气",
      "src": "基本课文 4",
      "xid": "l3_b4",
-     "id": "l3_t20",
+     "id": "l3_t17",
      "chars": 17
     },
     {
@@ -803,7 +744,7 @@
      "point_id": "L3_G52",
      "category": "疑问与语气",
      "src": "应用课文",
-     "id": "l3_t21",
+     "id": "l3_t18",
      "chars": 19
     }
    ]
@@ -4149,11 +4090,11 @@
     }
    ],
    "point_count": 6,
-   "item_count": 17,
+   "item_count": 15,
    "tier_counts": [
-    7,
+    6,
     5,
-    5
+    4
    ],
    "items": [
     {
@@ -4171,19 +4112,6 @@
     },
     {
      "tier": 1,
-     "zh": "知道一家不错的店。",
-     "jp": "いい　お店を　知って　います。",
-     "jp_ruby": "いい　お<ruby>店<rt>みせ</rt></ruby>を　<ruby>知<rt>し</rt></ruby>って　います。",
-     "romaji": "ii omise o shitte imasu.",
-     "point": "～ています",
-     "point_id": "L16_G49",
-     "category": "结果状态",
-     "src": "第17课 应用课文",
-     "id": "l16_t02",
-     "chars": 11
-    },
-    {
-     "tier": 1,
      "zh": "森先生有辆车。",
      "jp": "森さんは　車を　持って　います。",
      "jp_ruby": "<ruby>森<rt>もり</rt></ruby>さんは　<ruby>車<rt>くるま</rt></ruby>を　<ruby>持<rt>も</rt></ruby>って　います。",
@@ -4193,7 +4121,7 @@
      "category": "结果状态",
      "src": "第16课 基本课文 3",
      "xid": "l16_b3",
-     "id": "l16_t03",
+     "id": "l16_t02",
      "chars": 12
     },
     {
@@ -4206,7 +4134,7 @@
      "point_id": "L16_G112",
      "category": "时间副词",
      "src": "补充例句",
-     "id": "l16_t04",
+     "id": "l16_t03",
      "chars": 13
     },
     {
@@ -4220,7 +4148,7 @@
      "category": "一类形容词并列",
      "src": "第16课 基本课文 1",
      "xid": "l16_b1",
-     "id": "l16_t05",
+     "id": "l16_t04",
      "chars": 15
     },
     {
@@ -4233,7 +4161,7 @@
      "point_id": "L16_G49",
      "category": "结果状态",
      "src": "第16课 基础会话 D",
-     "id": "l16_t06",
+     "id": "l16_t05",
      "chars": 15
     },
     {
@@ -4246,7 +4174,7 @@
      "point_id": "L16_G6",
      "category": "存在与所有",
      "src": "第16课 应用课文",
-     "id": "l16_t07",
+     "id": "l16_t06",
      "chars": 16
     },
     {
@@ -4259,7 +4187,7 @@
      "point_id": "L16_G6",
      "category": "存在与所有",
      "src": "第16课 应用课文",
-     "id": "l16_t08",
+     "id": "l16_t07",
      "chars": 16
     },
     {
@@ -4272,7 +4200,7 @@
      "point_id": "L16_G42",
      "category": "一类形容词并列",
      "src": "第16课 应用课文",
-     "id": "l16_t09",
+     "id": "l16_t08",
      "chars": 17
     },
     {
@@ -4285,7 +4213,7 @@
      "point_id": "L16_G11",
      "category": "转折连接",
      "src": "第16课 基础会话 B",
-     "id": "l16_t10",
+     "id": "l16_t09",
      "chars": 18
     },
     {
@@ -4298,7 +4226,7 @@
      "point_id": "L16_G42",
      "category": "一类形容词并列",
      "src": "第16课 基础会话 A",
-     "id": "l16_t11",
+     "id": "l16_t10",
      "chars": 18
     },
     {
@@ -4311,7 +4239,7 @@
      "point_id": "L16_G46",
      "category": "二类形容词并列",
      "src": "第16课 基础会话 C",
-     "id": "l16_t12",
+     "id": "l16_t11",
      "chars": 18
     },
     {
@@ -4325,7 +4253,7 @@
      "category": "二类形容词并列",
      "src": "第16课 基本课文 2",
      "xid": "l16_b2",
-     "id": "l16_t13",
+     "id": "l16_t12",
      "chars": 19
     },
     {
@@ -4338,7 +4266,7 @@
      "point_id": "L16_G11",
      "category": "转折连接",
      "src": "第16课 应用课文",
-     "id": "l16_t14",
+     "id": "l16_t13",
      "chars": 19
     },
     {
@@ -4351,21 +4279,8 @@
      "point_id": "L16_G11",
      "category": "转折连接",
      "src": "第16课 应用课文",
-     "id": "l16_t15",
+     "id": "l16_t14",
      "chars": 19
-    },
-    {
-     "tier": 3,
-     "zh": "昨晚吃了点药，可还不见好。",
-     "jp": "ゆうべ　薬を　飲みましたが，まだ　よく　なりません。",
-     "jp_ruby": "ゆうべ　<ruby>薬<rt>くすり</rt></ruby>を　<ruby>飲<rt>の</rt></ruby>みましたが，まだ　よく　なりません。",
-     "romaji": "yuube kusuri o nomimashita ga, mada yoku narimasen.",
-     "point": "まだ～（否定）",
-     "point_id": "L16_G112",
-     "category": "时间副词",
-     "src": "第18课 基础会话 A",
-     "id": "l16_t16",
-     "chars": 20
     },
     {
      "tier": 3,
@@ -4378,7 +4293,7 @@
      "category": "时间副词",
      "src": "第16课 基本课文 4",
      "xid": "l16_b4",
-     "id": "l16_t17",
+     "id": "l16_t15",
      "chars": 25
     }
    ]
@@ -11947,26 +11862,13 @@
     }
    ],
    "point_count": 7,
-   "item_count": 19,
+   "item_count": 18,
    "tier_counts": [
-    8,
+    7,
     6,
     5
    ],
    "items": [
-    {
-     "tier": 1,
-     "zh": "我来为您引路。",
-     "jp": "私がご案内いたします。",
-     "jp_ruby": "<ruby>私<rt>わたし</rt></ruby>がご<ruby>案内<rt>あんない</rt></ruby>いたします。",
-     "romaji": "watashi ga go annaiitashimasu.",
-     "point": "～敬语（尊他・自谦・礼貌）",
-     "point_id": "L47_G275",
-     "category": "敬语·体系",
-     "src": "补充例句（第48课预告）",
-     "id": "l47_t01",
-     "chars": 10
-    },
     {
      "tier": 1,
      "zh": "请坐。",
@@ -11978,7 +11880,7 @@
      "category": "敬语·请求",
      "src": "第47课 基本课文 3",
      "xid": "l47_b3",
-     "id": "l47_t02",
+     "id": "l47_t01",
      "chars": 10
     },
     {
@@ -11991,7 +11893,7 @@
      "point_id": "L47_G263",
      "category": "敬语·尊他（られる形）",
      "src": "补充例句",
-     "id": "l47_t03",
+     "id": "l47_t02",
      "chars": 12
     },
     {
@@ -12005,7 +11907,7 @@
      "category": "敬语·体系",
      "src": "第47课 基本课文 4",
      "xid": "l47_b4",
-     "id": "l47_t04",
+     "id": "l47_t03",
      "chars": 12
     },
     {
@@ -12018,7 +11920,7 @@
      "point_id": "L47_G263",
      "category": "敬语·尊他（られる形）",
      "src": "第47课 会话 A",
-     "id": "l47_t05",
+     "id": "l47_t04",
      "chars": 13
     },
     {
@@ -12032,7 +11934,7 @@
      "category": "敬语·尊他（られる形）",
      "src": "第47课 基本课文 1",
      "xid": "l47_b1",
-     "id": "l47_t06",
+     "id": "l47_t05",
      "chars": 14
     },
     {
@@ -12046,7 +11948,7 @@
      "category": "敬语·尊他句式",
      "src": "第47课 基本课文 2",
      "xid": "l47_b2",
-     "id": "l47_t07",
+     "id": "l47_t06",
      "chars": 15
     },
     {
@@ -12059,7 +11961,7 @@
      "point_id": "L47_G143",
      "category": "敬语·请求",
      "src": "第47课 应用课文",
-     "id": "l47_t08",
+     "id": "l47_t07",
      "chars": 15
     },
     {
@@ -12072,7 +11974,7 @@
      "point_id": "L47_G145",
      "category": "敬语·尊他句式",
      "src": "第47课 应用课文",
-     "id": "l47_t09",
+     "id": "l47_t08",
      "chars": 16
     },
     {
@@ -12085,7 +11987,7 @@
      "point_id": "L47_G183",
      "category": "敬语·尊他（持续）",
      "src": "补充例句",
-     "id": "l47_t10",
+     "id": "l47_t09",
      "chars": 17
     },
     {
@@ -12098,7 +12000,7 @@
      "point_id": "L47_G276",
      "category": "敬语·尊他",
      "src": "第47课 应用课文",
-     "id": "l47_t11",
+     "id": "l47_t10",
      "chars": 18
     },
     {
@@ -12111,7 +12013,7 @@
      "point_id": "L47_G189",
      "category": "敬语·尊他（授受）",
      "src": "补充例句",
-     "id": "l47_t12",
+     "id": "l47_t11",
      "chars": 18
     },
     {
@@ -12124,7 +12026,7 @@
      "point_id": "L47_G189",
      "category": "敬语·尊他（授受）",
      "src": "补充例句",
-     "id": "l47_t13",
+     "id": "l47_t12",
      "chars": 18
     },
     {
@@ -12137,7 +12039,7 @@
      "point_id": "L47_G276",
      "category": "敬语·尊他",
      "src": "第47课 应用课文",
-     "id": "l47_t14",
+     "id": "l47_t13",
      "chars": 18
     },
     {
@@ -12150,7 +12052,7 @@
      "point_id": "L47_G143",
      "category": "敬语·请求",
      "src": "第47课 会话 C",
-     "id": "l47_t15",
+     "id": "l47_t14",
      "chars": 19
     },
     {
@@ -12163,7 +12065,7 @@
      "point_id": "L47_G275",
      "category": "敬语·体系",
      "src": "第47课 应用课文",
-     "id": "l47_t16",
+     "id": "l47_t15",
      "chars": 20
     },
     {
@@ -12176,7 +12078,7 @@
      "point_id": "L47_G189",
      "category": "敬语·尊他（授受）",
      "src": "第47课 应用课文",
-     "id": "l47_t17",
+     "id": "l47_t16",
      "chars": 21
     },
     {
@@ -12189,7 +12091,7 @@
      "point_id": "L47_G183",
      "category": "敬语·尊他（持续）",
      "src": "第47课 会话 D",
-     "id": "l47_t18",
+     "id": "l47_t17",
      "chars": 23
     },
     {
@@ -12202,7 +12104,7 @@
      "point_id": "L47_G183",
      "category": "敬语·尊他（持续）",
      "src": "第47课 应用课文",
-     "id": "l47_t19",
+     "id": "l47_t18",
      "chars": 24
     }
    ]

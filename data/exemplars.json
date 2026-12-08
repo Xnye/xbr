@@ -10,17 +10,7 @@
     "sentence_romaji": "ri san wa chuugokujin desu.",
     "source_id": "b4_1_1",
     "natural_translation": "小李是中国人。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 中国人です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -128,17 +118,7 @@
     "sentence_romaji": "mori san wa gakusei de wa arimasen.",
     "source_id": "b4_1_2",
     "natural_translation": "森先生不是学生。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 学生ではありません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -259,17 +239,7 @@
     "sentence_romaji": "hayashi san wa nihonjin desu ka.",
     "source_id": "b4_1_3",
     "natural_translation": "林先生是日本人吗?",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「林さんが 日本人ですか」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "林先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -398,17 +368,7 @@
     "sentence_romaji": "ri san wa jeeshii kikaku no shain desu.",
     "source_id": "b4_1_4",
     "natural_translation": "小李是JC策划公司的职员。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが JC企画の社員です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -686,7 +646,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "李です"
+        "src_seg": "李です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -790,7 +751,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうです"
+        "src_seg": "そうです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -963,7 +925,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ありません"
+        "src_seg": "ありません",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -1088,22 +1051,8 @@
       },
       {
         "id": "c2",
-        "text": "ちが",
-        "romaji": "chiga",
-        "particle": "",
-        "particle_color": "none",
-        "particle_name": "",
-        "particle_desc": "",
-        "underline_color": "none",
-        "underline_span": "full",
-        "src_seg": "ちがいます",
-        "kind": "body",
-        "ruby": ""
-      },
-      {
-        "id": "c3",
-        "text": "います",
-        "romaji": "imasu",
+        "text": "ちがいます",
+        "romaji": "chigaimasu",
         "particle": "",
         "particle_color": "none",
         "particle_name": "",
@@ -1112,10 +1061,12 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ちがいます"
+        "src_seg": "ちがいます",
+        "ruby": "",
+        "suffix": "。"
       },
       {
-        "id": "c4",
+        "id": "c3",
         "text": "森",
         "romaji": "mori",
         "particle": "",
@@ -1134,7 +1085,7 @@
         ]
       },
       {
-        "id": "c5",
+        "id": "c4",
         "text": "です",
         "romaji": "desu",
         "particle": "",
@@ -1586,7 +1537,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "小野です"
+        "src_seg": "小野です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -1695,7 +1647,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "李秀麗です"
+        "src_seg": "李秀麗です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -1709,7 +1662,8 @@
         "underline_span": "full",
         "src_seg": "はじめまして",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -1876,13 +1830,13 @@
       },
       {
         "id": "c2",
-        "text": "こんにち",
-        "romaji": "konnichi",
-        "particle": "は",
-        "particle_color": "blue",
-        "particle_name": "提示助词（主题）",
-        "particle_desc": "【は】读作 wa。它不是「是」，而是一盏聚光灯：先把某个东西推到台前——「关于这个嘛……」，后面才是你要说的话。它圈定的是谈话领域，不是动作执行者。",
-        "underline_color": "blue",
+        "text": "こんにちは",
+        "romaji": "konnichiwa",
+        "particle": "",
+        "particle_color": "none",
+        "particle_name": "",
+        "particle_desc": "",
+        "underline_color": "none",
         "underline_span": "full",
         "src_seg": "こんにちは",
         "kind": "body",
@@ -2026,7 +1980,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ありません"
+        "src_seg": "ありません",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -2135,7 +2090,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "森さんですか"
+        "src_seg": "森さんですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -2262,7 +2218,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "李秀麗です"
+        "src_seg": "李秀麗です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -2346,17 +2303,7 @@
     "sentence_romaji": "kore wa hon desu.",
     "source_id": "b4_2_1",
     "natural_translation": "这是书。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「これが 本です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这个（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -2455,17 +2402,7 @@
     "sentence_romaji": "sore wa nan desu ka.",
     "source_id": "b4_2_2",
     "natural_translation": "那是什么?",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「それが 何ですか」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "那个（近听话人）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -2585,17 +2522,7 @@
     "sentence_romaji": "are wa dare no kasa desu ka.",
     "source_id": "b4_2_3",
     "natural_translation": "那是谁的伞?",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「あれが だれの傘ですか」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "那个（远双方）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -2819,17 +2746,7 @@
     "sentence_romaji": "kono kamera wa sumisu san no desu.",
     "source_id": "b4_2_4",
     "natural_translation": "这个照相机是史密斯先生的。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このカメラが スミスさんのです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这照相机（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -3134,7 +3051,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ありません"
+        "src_seg": "ありません",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -3956,7 +3874,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "これですか"
+        "src_seg": "これですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -4830,7 +4749,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -4933,7 +4853,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "スワトウのハンカチです"
+        "src_seg": "スワトウのハンカチです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -5129,17 +5050,7 @@
     "sentence_romaji": "koko wa depaato desu.",
     "source_id": "b4_3_1",
     "natural_translation": "这里是百货商店。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「ここが デパートです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这里（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -5233,17 +5144,7 @@
     "sentence_romaji": "shokudou wa depaato no nanakai desu.",
     "source_id": "b4_3_2",
     "natural_translation": "食堂在百货商店的7层。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「食堂が デパートの七階です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "食堂（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -5451,17 +5352,7 @@
     "sentence_romaji": "asoko mo jeeshii kikaku no biru desu.",
     "source_id": "b4_3_3",
     "natural_translation": "那里也是JC策划公司的大楼。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「あそこが JC企画のビルです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "那里（远双方）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -5676,17 +5567,7 @@
     "sentence_romaji": "kaban uriba wa ikkai desu ka, nikai desu ka.",
     "source_id": "b4_3_4",
     "natural_translation": "卖包的柜台在1层还是2层?",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「かばん売り場が 一階ですか二階ですか」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "卖包的柜台（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -6417,7 +6298,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "コンビニです"
+        "src_seg": "コンビニです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -7260,7 +7142,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そこです"
+        "src_seg": "そこです",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -7668,7 +7551,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "地図ですか"
+        "src_seg": "地図ですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -8228,17 +8112,7 @@
     "sentence_romaji": "baiten wa eki no soto ni arimasu.",
     "source_id": "b4_4_3",
     "natural_translation": "小卖部在车站的外边。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「売店が 駅の外にあります」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小卖部（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -8457,17 +8331,7 @@
     "sentence_romaji": "yoshida san wa niwa ni imasu.",
     "source_id": "b4_4_4",
     "natural_translation": "吉田先生在院子里。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「吉田さんが 庭にいます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "吉田先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -9716,7 +9580,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -9873,7 +9738,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -10206,7 +10072,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうです"
+        "src_seg": "そうです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -11276,17 +11143,7 @@
     "sentence_romaji": "mori san wa shichiji ni okimasu.",
     "source_id": "b4_5_2",
     "natural_translation": "森先生7点起床。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 七時に起きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -11431,17 +11288,7 @@
     "sentence_romaji": "mori san wa senshuu yasumimashita.",
     "source_id": "b4_5_3",
     "natural_translation": "森先生上周休息。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 先週休みました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -11579,17 +11426,7 @@
     "sentence_romaji": "watashi wa kinou hatarakimasen deshita.",
     "source_id": "b4_5_4",
     "natural_translation": "我昨天没上班。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「私が 昨日働きませんでした」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -12886,7 +12723,8 @@
         "underline_span": "full",
         "src_seg": "おはよう",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -13099,7 +12937,8 @@
             "kanji": "課長",
             "kana": "かちょう"
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -13600,7 +13439,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "八時です"
+        "src_seg": "八時です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -13812,7 +13652,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "働きません"
+        "src_seg": "働きません",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -13963,17 +13804,7 @@
     "sentence_romaji": "yoshida san wa raigetsu chuugoku e ikimasu.",
     "source_id": "b4_6_1",
     "natural_translation": "吉田先生下个月去中国。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「吉田さんが 来月中国へ行きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "吉田先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -14144,17 +13975,7 @@
     "sentence_romaji": "ri san wa sengetsu pekin kara kimashita.",
     "source_id": "b4_6_2",
     "natural_translation": "小李上个月从北京来。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 先月北京から来ました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -14321,17 +14142,7 @@
     "sentence_romaji": "ono san wa tomodachi to kaerimashita.",
     "source_id": "b4_6_3",
     "natural_translation": "小野女士和朋友(一块儿)回去。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「小野さんが 友達と帰りました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小野女士（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -14476,17 +14287,7 @@
     "sentence_romaji": "mori san wa toukyou kara hiroshima made shinkansen de ikimasu.",
     "source_id": "b4_6_4",
     "natural_translation": "森先生从东京坐新干线去广岛。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 東京から広島まで新幹線で行きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -15667,7 +15468,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "帰りましたか"
+        "src_seg": "帰りましたか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -15753,7 +15555,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "電車です"
+        "src_seg": "電車です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -15828,7 +15631,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "行きました"
+        "src_seg": "行きました",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -16034,7 +15838,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "電車です"
+        "src_seg": "電車です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -16835,7 +16640,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "二時ですか"
+        "src_seg": "二時ですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -16909,17 +16715,7 @@
     "sentence_romaji": "ri san wa mainichi koohii o nomimasu.",
     "source_id": "b4_7_1",
     "natural_translation": "小李每天喝咖啡。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 毎日コーヒーを飲みます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -17085,17 +16881,7 @@
     "sentence_romaji": "ri san wa toshokan de benkyoushimasu.",
     "source_id": "b4_7_2",
     "natural_translation": "小李在图书馆学习。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 図書館で勉強します」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -17236,17 +17022,7 @@
     "sentence_romaji": "watashi wa maiasa pan ka okayu o tabemasu.",
     "source_id": "b4_7_3",
     "natural_translation": "我每天早晨吃面包或(喝)稀饭。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「私が 毎朝パンかお粥を食べます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -17454,7 +17230,8 @@
           "id": "c2",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -19006,7 +18783,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -19549,17 +19327,7 @@
     "sentence_romaji": "ri san wa nihongo de tegami o kakimasu.",
     "source_id": "b4_8_1",
     "natural_translation": "小李用日语写信。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 日本語で手紙を書きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -19737,17 +19505,7 @@
     "sentence_romaji": "watashi wa ono san ni omiyage o agemasu.",
     "source_id": "b4_8_2",
     "natural_translation": "我送给小野女士礼物。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしが 小野さんにお土産をあげます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -19915,17 +19673,7 @@
     "sentence_romaji": "watashi wa ono san ni jisho o moraimashita.",
     "source_id": "b4_8_3",
     "natural_translation": "我从小野女士那儿得到一本词典。／小野女士给了我一本词典。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしが 小野さんに辞書をもらいました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -20089,17 +19837,7 @@
     "sentence_romaji": "ri san wa ashita nagashima san ni aimasu.",
     "source_id": "b4_8_4",
     "natural_translation": "小李明天见长岛先生。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 明日長島さんに会います」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -21803,7 +21541,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "昨日の夕方です"
+        "src_seg": "昨日の夕方です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -21953,7 +21692,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "お願いします"
+        "src_seg": "お願いします",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -22433,7 +22173,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -22538,7 +22279,8 @@
         "underline_span": "full",
         "src_seg": "どうぞ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -22651,7 +22393,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "箱根の写真集です"
+        "src_seg": "箱根の写真集です",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -22790,17 +22533,7 @@
     "sentence_romaji": "shisenryouri wa karai desu.",
     "source_id": "b4_9_1",
     "natural_translation": "四川菜很辣。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「四川料理が 辛いです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "四川菜（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -22908,17 +22641,7 @@
     "sentence_romaji": "kono suupu wa amari atsuku nai desu.",
     "source_id": "b4_9_2",
     "natural_translation": "这个汤不太热。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このスープが あまり熱くないです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这汤（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -23148,17 +22871,7 @@
     "sentence_romaji": "ryokou wa totemo tanoshikatta desu.",
     "source_id": "b4_9_3",
     "natural_translation": "旅行很愉快。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「旅行が とても楽しかったです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "旅行（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -23309,17 +23022,7 @@
     "sentence_romaji": "chuugoku wa hiroi kuni desu.",
     "source_id": "b4_9_4",
     "natural_translation": "中国是个幅员辽阔的国家。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「中国が 広い国です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "中国（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -23713,7 +23416,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -24215,7 +23919,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "食べました"
+        "src_seg": "食べました",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -24543,7 +24248,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "子供用ですよ"
+        "src_seg": "子供用ですよ",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -24806,7 +24512,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "いいです"
+        "src_seg": "いいです",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -25300,7 +25007,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "温泉のお湯です"
+        "src_seg": "温泉のお湯です",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -25399,7 +25107,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -25483,17 +25192,7 @@
     "sentence_romaji": "kyouto no momiji wa yuumei desu.",
     "source_id": "b4_10_1",
     "natural_translation": "京都的红叶很有名。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「京都の紅葉が 有名です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "京都的红叶（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -25705,17 +25404,7 @@
     "sentence_romaji": "kono toori wa nigiyaka de wa arimasen.",
     "source_id": "b4_10_2",
     "natural_translation": "这条街不热闹。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「この通りが にぎやかではありません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这大街（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -25916,17 +25605,7 @@
     "sentence_romaji": "nara wa shizukana machi desu.",
     "source_id": "b4_10_3",
     "natural_translation": "奈良是个很安静的城市。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「奈良が 静かな町です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "奈良（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -26144,17 +25823,7 @@
     "sentence_romaji": "kinou wa nichiyoubi deshita.",
     "source_id": "b4_10_4",
     "natural_translation": "昨天是星期日。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「昨日が 日曜日でした」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "昨天（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -26671,7 +26340,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "きれいでした"
+        "src_seg": "きれいでした",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -26949,7 +26619,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "町です"
+        "src_seg": "町です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -27291,7 +26962,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "晴れでした"
+        "src_seg": "晴れでした",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -27497,7 +27169,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "京都ですか"
+        "src_seg": "京都ですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -27691,7 +27364,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "きれいでした"
+        "src_seg": "きれいでした",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -27968,7 +27642,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "修学旅行のシーズンです"
+        "src_seg": "修学旅行のシーズンです",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -28244,7 +27919,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "今日は平日ですね"
+        "src_seg": "今日は平日ですね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -28418,7 +28094,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "多いです"
+        "src_seg": "多いです",
+        "suffix": "。"
       },
       {
         "id": "c10",
@@ -29544,17 +29221,7 @@
     "sentence_romaji": "yoshida san wa tokidoki chuugoku ya kankoku e ikimasu.",
     "source_id": "b4_11_3",
     "natural_translation": "吉田先生有时去中国呀韩国什么的。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「吉田さんが 時々中国や韓国へ行きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "吉田先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -30874,7 +30541,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "聞きます"
+        "src_seg": "聞きます",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -31181,7 +30849,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですね"
+        "src_seg": "そうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -32570,7 +32239,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いかがですか"
+        "src_seg": "いかがですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -32934,7 +32604,8 @@
           "id": "chunk_iku",
           "label": "我＝说话人（后句主语）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「天气（前句主语）」。"
     },
     "chunks": [
       {
@@ -33091,17 +32762,7 @@
     "sentence_romaji": "ri san wa mori san yori wakai desu.",
     "source_id": "b4_12_1",
     "natural_translation": "小李比森先生年轻。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 森さんより若いです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -33487,17 +33148,7 @@
     "sentence_romaji": "koube wa oosaka hodo nigiyaka de wa arimasen.",
     "source_id": "b4_12_3",
     "natural_translation": "神户没有大阪那么繁华。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「神戸が 大阪ほどにぎやかではありません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "神户（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -35124,7 +34775,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -35499,7 +35151,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "好きです"
+        "src_seg": "好きです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -35809,7 +35462,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -35959,7 +35613,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "いいです"
+        "src_seg": "いいです",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -36267,7 +35922,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -36721,7 +36377,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -37380,17 +37037,7 @@
     "sentence_romaji": "ri san wa mainichi shichijikan hatarakimasu.",
     "source_id": "b4_13_2",
     "natural_translation": "小李每天工作7小时。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 毎日七時間働きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -37554,17 +37201,7 @@
     "sentence_romaji": "ri san wa isshuukan ni nikai puuru e ikimasu.",
     "source_id": "b4_13_3",
     "natural_translation": "小李一周去两次游泳池(游泳)。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 一週間に二回プールへ行きます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -37772,7 +37409,8 @@
           "id": "c6",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -38061,7 +37699,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -38920,7 +38559,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "行きます"
+        "src_seg": "行きます",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -39065,7 +38705,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですか"
+        "src_seg": "いいですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -39526,7 +39167,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -39833,7 +39475,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "安いです"
+        "src_seg": "安いです",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -40640,7 +40283,8 @@
           "id": "c6",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -40817,17 +40461,7 @@
     "sentence_romaji": "ri san wa maiban rajio o kiite kara nemasu.",
     "source_id": "b4_14_2",
     "natural_translation": "小李每晚听了收音机后睡觉。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 毎晩ラジオを聞いてから寝ます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -41071,7 +40705,8 @@
           "id": "c5",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -41338,17 +40973,7 @@
     "sentence_romaji": "ri san wa maiasa shichiji ni ie o demasu.",
     "source_id": "b4_14_4",
     "natural_translation": "小李每天早晨7点离开家。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 毎朝七時に家を出ます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -41819,7 +41444,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "します"
+        "src_seg": "します",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -42934,7 +42560,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "箱根の記事ですね"
+        "src_seg": "箱根の記事ですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -43052,7 +42679,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですね"
+        "src_seg": "いいですね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -43263,7 +42891,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "見せました"
+        "src_seg": "見せました",
+        "suffix": "。"
       },
       {
         "id": "c8",
@@ -43431,7 +43060,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -43477,7 +43107,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "大変でしたね"
+        "src_seg": "大変でしたね",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -43563,7 +43194,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -44081,7 +43713,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -44376,7 +44009,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "通りますね"
+        "src_seg": "通りますね",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -44567,7 +44201,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -44705,17 +44340,7 @@
     "sentence_romaji": "ono san wa ima shinbun o yonde imasu.",
     "source_id": "b4_15_1",
     "natural_translation": "小野女士现在正在看报纸。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「小野さんが 今新聞を読んでいます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小野女士（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -44917,7 +44542,8 @@
           "id": "c5",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -45350,17 +44976,7 @@
     "sentence_romaji": "nichiyoubi, ono san wa kouen de booto ni norimashita.",
     "source_id": "b4_15_4",
     "natural_translation": "星期天，小野女士在公园里划了船。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「小野さんが 日曜日公園でボートに乗りました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c2",
-          "label": "小野女士（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -45865,7 +45481,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -46056,7 +45673,8 @@
         "underline_span": "full",
         "src_seg": "ちょっと．．．",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -46152,7 +45770,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -46405,7 +46024,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -46666,7 +46286,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -46836,7 +46457,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "もちろんです"
+        "src_seg": "もちろんです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -47115,7 +46737,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "います"
+        "src_seg": "います",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -47591,7 +47214,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "風邪ですね"
+        "src_seg": "風邪ですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -47791,7 +47415,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "ください"
+        "src_seg": "ください",
+        "suffix": "。"
       },
       {
         "id": "c11",
@@ -48028,7 +47653,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "出します"
+        "src_seg": "出します",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -48230,17 +47856,7 @@
     "sentence_romaji": "hoteru no heya wa hirokute akarui desu.",
     "source_id": "b4_16_1",
     "natural_translation": "宾馆的房间又宽敞又明亮。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「ホテルの部屋が 広くて明るいです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "宾馆的房间（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -48487,17 +48103,7 @@
     "sentence_romaji": "kono konpyuuta no sousa wa kantan de benri desu.",
     "source_id": "b4_16_2",
     "natural_translation": "这台电脑(用起来)既简单又方便。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このコンピュータの操作が 簡単で便利です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这计算机的操作（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -48840,17 +48446,7 @@
     "sentence_romaji": "mori san wa kuruma o motte imasu.",
     "source_id": "b4_16_3",
     "natural_translation": "森先生有辆车。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 車を持っています」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -49026,7 +48622,8 @@
           "id": "c9",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -49953,7 +49550,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -50557,7 +50155,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -51320,7 +50919,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "安いです"
+        "src_seg": "安いです",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -51512,7 +51112,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "厳重です"
+        "src_seg": "厳重です",
+        "suffix": "。"
       },
       {
         "id": "c14",
@@ -51648,7 +51249,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "ください"
+        "src_seg": "ください",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -51878,7 +51480,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -52211,7 +51814,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "ありますね"
+        "src_seg": "ありますね",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -52437,7 +52041,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "航空会社の広告ですよ"
+        "src_seg": "航空会社の広告ですよ",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -52793,17 +52398,7 @@
     "sentence_romaji": "watashi wa eiga o mitai desu.",
     "source_id": "b4_17_2",
     "natural_translation": "我想看电影。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしが 映画を見たいです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -52966,7 +52561,8 @@
           "id": "c4",
           "label": "我们（双方）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「我们（双方）」。"
     },
     "chunks": [
       {
@@ -53130,7 +52726,8 @@
           "id": "c3",
           "label": "我们（双方）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「我们（双方）」。"
     },
     "chunks": [
       {
@@ -53526,7 +53123,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "行きます"
+        "src_seg": "行きます",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -54090,7 +53688,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですね"
+        "src_seg": "いいですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -54470,7 +54069,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -54624,7 +54224,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -55136,7 +54737,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "寒いですね"
+        "src_seg": "寒いですね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -55574,7 +55176,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "どうですか"
+        "src_seg": "どうですか",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -55662,7 +55265,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "います"
+        "src_seg": "います",
+        "suffix": "。"
       },
       {
         "id": "c11",
@@ -55828,17 +55432,7 @@
     "sentence_romaji": "keitaidenwa wa totemo chiisaku narimashita.",
     "source_id": "b4_18_1",
     "natural_translation": "手机变小了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「携帯電話が とても小さくなりました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "手机（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -55997,7 +55591,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -56230,17 +55825,7 @@
     "sentence_romaji": "musuko wa isha ni narimashita.",
     "source_id": "b4_18_3",
     "natural_translation": "儿子当医生了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「息子が 医者になりました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "儿子（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -56381,7 +55966,8 @@
           "id": "c5",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -57008,7 +56594,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -57352,7 +56939,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -57561,7 +57149,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -58447,7 +58036,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですね"
+        "src_seg": "いいですね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -58564,7 +58154,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -58754,7 +58345,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "タイムサービスの時間です"
+        "src_seg": "タイムサービスの時間です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -59150,7 +58742,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "なります"
+        "src_seg": "なります",
+        "suffix": "。"
       },
       {
         "id": "c8",
@@ -59225,7 +58818,8 @@
           "id": "c3",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -59443,17 +59037,7 @@
     "sentence_romaji": "ri san wa kyou hayaku kaeranakereba narimasen.",
     "source_id": "b4_19_2",
     "natural_translation": "小李今天必须早点回家。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 今日早く帰らなければなりません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -59657,7 +59241,8 @@
           "id": "c4",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -60321,7 +59906,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -61002,7 +60588,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですよ"
+        "src_seg": "いいですよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -61175,7 +60762,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "ください"
+        "src_seg": "ください",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -61307,7 +60895,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですよ"
+        "src_seg": "いいですよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -61651,7 +61240,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -61797,7 +61387,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "本当ですか"
+        "src_seg": "本当ですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -62004,7 +61595,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "なりませんね"
+        "src_seg": "なりませんね",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -62113,7 +61705,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -62268,7 +61861,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですよ"
+        "src_seg": "いいですよ",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -62458,7 +62052,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "大丈夫です"
+        "src_seg": "大丈夫です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -62761,17 +62356,7 @@
     "sentence_romaji": "watashi no shumi wa kitte o atsumeru koto desu.",
     "source_id": "b4_20_2",
     "natural_translation": "我的爱好是集邮。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしの趣味が 切手を集めることです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我的爱好（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -63110,7 +62695,8 @@
           "id": "c5",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -63379,7 +62965,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -64073,7 +63660,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -65087,7 +64675,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "行きましょうよ"
+        "src_seg": "行きましょうよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -65403,7 +64992,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "おいしかったですよ"
+        "src_seg": "おいしかったですよ",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -65644,7 +65234,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -66201,7 +65792,8 @@
         "underline_span": "full",
         "src_seg": "もちろん",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -66663,7 +66255,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですよ"
+        "src_seg": "いいですよ",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -67672,7 +67265,8 @@
           "id": "c3",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -68000,7 +67594,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ありません"
+        "src_seg": "ありません",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -68318,7 +67913,8 @@
         "underline_span": "full",
         "src_seg": "はい",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -68687,7 +68283,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですね"
+        "src_seg": "そうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -68963,7 +68560,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -69278,7 +68876,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "急ぎましょうか"
+        "src_seg": "急ぎましょうか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -69437,7 +69036,8 @@
         "underline_span": "full",
         "src_seg": "そうしましょう",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -69808,7 +69408,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -69877,7 +69478,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "九時過ぎですね"
+        "src_seg": "九時過ぎですね",
+        "suffix": "。"
       },
       {
         "id": "c10",
@@ -70101,7 +69703,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "食べますか"
+        "src_seg": "食べますか",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -70912,7 +70515,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですね"
+        "src_seg": "そうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -70990,7 +70594,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -71110,7 +70715,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "すばらしいですね"
+        "src_seg": "すばらしいですね",
+        "suffix": "。"
       },
       {
         "id": "c10",
@@ -71330,7 +70936,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "ありません"
+        "src_seg": "ありません",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -71553,17 +71160,7 @@
     "sentence_romaji": "mori san wa maiban terebi o miru.",
     "source_id": "b4_22_1",
     "natural_translation": "森先生每天晚上看电视。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 毎晩テレビを見る」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -71722,7 +71319,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -71852,17 +71450,7 @@
     "sentence_romaji": "konpyuuta wa kantan de wa nai.",
     "source_id": "b4_22_3",
     "natural_translation": "电脑(用起来)不简单。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「コンピュータが 簡単ではない」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "计算机（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -71974,17 +71562,7 @@
     "sentence_romaji": "kyou wa kumorida.",
     "source_id": "b4_22_4",
     "natural_translation": "今天是阴天。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「今日が 曇りだ」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "今天（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -72852,7 +72430,8 @@
             "kanji": "ってる",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -73074,7 +72653,8 @@
             "kanji": "だって",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -73628,7 +73208,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "分かった"
+        "src_seg": "分かった",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -74632,7 +74213,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -74804,17 +74386,7 @@
     "sentence_romaji": "ono san wa yasumi no hi, sanposhitari kaimono ni ittari shimasu.",
     "source_id": "b4_23_1",
     "natural_translation": "周末或节假日，小野女士有时散步，有时买东西。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「小野さんが 休みの日散歩したり買い物に行ったりします」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小野女士（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -75170,17 +74742,7 @@
     "sentence_romaji": "nihongo no sensei wa chuugokujindattari nihonjindattari desu.",
     "source_id": "b4_23_2",
     "natural_translation": "日语老师既有中国人，也有日本人。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「日本語の先生が 中国人だったり日本人だったりです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "日语的老师（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -75438,17 +75000,7 @@
     "sentence_romaji": "watashi wa kotoshi no natsu, pekin e ikuka dou ka wakarimasen.",
     "source_id": "b4_23_3",
     "natural_translation": "我今年夏天去不去北京，还不知道。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしが 今年の夏北京へ行くかどうか分かりません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -76777,7 +76329,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -77122,7 +76675,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですね"
+        "src_seg": "いいですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -77286,7 +76840,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -77314,7 +76869,8 @@
         "underline_span": "full",
         "src_seg": "そうだ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -77691,7 +77247,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "分かりません"
+        "src_seg": "分かりません",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -78737,7 +78294,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "休みたいですね"
+        "src_seg": "休みたいですね",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -78915,7 +78473,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "しますか"
+        "src_seg": "しますか",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -79008,7 +78567,8 @@
           "id": "c6",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -79199,17 +78759,7 @@
     "sentence_romaji": "chin san wa paatii ni ikuto iimashita.",
     "source_id": "b4_24_2",
     "natural_translation": "老陈说要去参加晚会。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「陳さんが パーティーに行くと言いました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "陈先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -79527,7 +79077,8 @@
           "id": "c7",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -80699,7 +80250,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "ございました"
+        "src_seg": "ございました",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -80809,7 +80361,8 @@
         "underline_span": "full",
         "src_seg": "こちらこそ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -81201,7 +80754,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -81434,7 +80988,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "浴衣です"
+        "src_seg": "浴衣です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -81597,7 +81152,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "作ったんですか"
+        "src_seg": "作ったんですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -81638,7 +81194,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "すごいですね"
+        "src_seg": "すごいですね",
+        "suffix": "。"
       },
       {
         "id": "c8",
@@ -81894,7 +81451,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "行きます"
+        "src_seg": "行きます",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -81965,7 +81523,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "見ましょう"
+        "src_seg": "見ましょう",
+        "suffix": "。"
       },
       {
         "id": "c9",
@@ -82244,7 +81803,8 @@
         "underline_span": "full",
         "src_seg": "さようなら",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -82334,17 +81894,7 @@
     "sentence_romaji": "kore wa ashita kaigi de tsukau shiryou desu",
     "source_id": "b4_25_1",
     "natural_translation": "这是明天会议要用的资料。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「これが 明日会議で使う資料です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这个（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -82760,7 +82310,8 @@
           "id": "c7",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -84807,7 +84358,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "建物ですね"
+        "src_seg": "建物ですね",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -85599,7 +85151,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -85687,7 +85240,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "泊まってください"
+        "src_seg": "泊まってください",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -86262,7 +85816,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうです"
+        "src_seg": "そうです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -86689,7 +86244,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "大好きです"
+        "src_seg": "大好きです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -87108,17 +86664,7 @@
     "sentence_romaji": "jitensha ni futari de noru no wa abunai desu.",
     "source_id": "b4_26_1",
     "natural_translation": "骑自行车带人很危险。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「乗るのが 自転車に２人で危ないです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c3",
-          "label": "乘坐（名词化）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -87384,7 +86930,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -87609,17 +87156,7 @@
     "sentence_romaji": "ashita no asa wa ooame ni naru deshou.",
     "source_id": "b4_26_3",
     "natural_translation": "明天早晨会下很大的雨吧。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「明日の朝が 大雨になるでしょう」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "明天的早晨（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -87865,17 +87402,7 @@
     "sentence_romaji": "mori san wa kyou kaisha o yasumuka mo shiremasen.",
     "source_id": "b4_26_4",
     "natural_translation": "森先生今天也许不来〈公司〉上班。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 今日会社を休むかもしれません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -88320,7 +87847,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "大好きです"
+        "src_seg": "大好きです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -88587,7 +88115,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "本当ですか"
+        "src_seg": "本当ですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -90015,7 +89544,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですよ"
+        "src_seg": "そうですよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -91159,17 +90689,7 @@
     "sentence_romaji": "eiga o miru toki, itsumo ichiban ushiro no seki ni suwarimasu.",
     "source_id": "b4_27_2",
     "natural_translation": "看电影时，（我）经常坐在最后的座位。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「いつが 映画を見る時いちばん後ろの席に座ります」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c3",
-          "label": "什么时候（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -91593,17 +91113,7 @@
     "sentence_romaji": "ri san wa terebi o mi nagara shokuji o shiteimasu.",
     "source_id": "b4_27_3",
     "natural_translation": "小李正边看电视边吃饭。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが テレビを見ながら食事をしています」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -91781,7 +91291,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -92767,7 +92278,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -94583,7 +94095,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -94943,7 +94456,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "いました"
+        "src_seg": "いました",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -95866,7 +95380,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですよ"
+        "src_seg": "そうですよ",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -95988,17 +95503,7 @@
     "sentence_romaji": "ba san wa watashi ni chizu o kuremashita.",
     "source_id": "b4_28_1",
     "natural_translation": "小马给了我（一张）地图。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「馬さんが 私に地図をくれました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "马（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -96167,17 +95672,7 @@
     "sentence_romaji": "mori san wa otoshiyori no nimotsu o motteagemashita.",
     "source_id": "b4_28_2",
     "natural_translation": "森先生帮老年人拿行李了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが お年寄りの荷物を持ってあげました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -96423,17 +95918,7 @@
     "sentence_romaji": "mori san wa ri san ni pekin o annaishitemoraimashita.",
     "source_id": "b4_28_3",
     "natural_translation": "森先生请小李带他游览了北京。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 李さんに北京を案内してもらいました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -98804,7 +98289,8 @@
           "id": "c3",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -99208,17 +98694,7 @@
     "sentence_romaji": "kono maaku wa tabakoo suuna toiu imi desu.",
     "source_id": "b4_29_4",
     "natural_translation": "这个符号是“禁止吸烟”的意思。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このマークが 「タバコを吸うな」という意味です」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这符号（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -99839,7 +99315,8 @@
             "kanji": "しているんだ",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -100516,7 +99993,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですね"
+        "src_seg": "そうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -101491,7 +100969,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうだね"
+        "src_seg": "そうだね",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -101705,7 +101184,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "分かりました"
+        "src_seg": "分かりました",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -102293,7 +101773,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -102377,7 +101858,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "使いません"
+        "src_seg": "使いません",
+        "suffix": "。"
       },
       {
         "id": "c8",
@@ -102791,7 +102273,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -102965,7 +102448,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -103319,13 +102803,13 @@
       },
       {
         "id": "c2",
-        "text": "重いの",
-        "romaji": "omoi no",
-        "particle": "で",
-        "particle_color": "indigo",
-        "particle_name": "格助词（活动场所／手段）",
-        "particle_desc": "【で】标记「事情展开的舞台」或「所用的手段材料」。与に的关键区别：に是静态归着点，で是动态活动范围。食堂で食べる（在食堂吃·动作）と食堂にある（在食堂·存在），两个「在」日语分得很清楚。",
-        "underline_color": "indigo",
+        "text": "重い",
+        "romaji": "omoi",
+        "particle": "ので",
+        "particle_color": "cyan",
+        "particle_name": "接续助词（原因）",
+        "particle_desc": "【ので】接在简体小句后表原因，语气比「から」更客观、委婉。",
+        "underline_color": "cyan",
         "underline_span": "full",
         "src_seg": "重いので",
         "kind": "body",
@@ -103338,11 +102822,6 @@
           {
             "type": "ruby",
             "kanji": "い",
-            "kana": ""
-          },
-          {
-            "type": "ruby",
-            "kanji": "の",
             "kana": ""
           }
         ],
@@ -103419,8 +102898,8 @@
             "body_read": "の"
           }
         ],
-        "gloss_main": "重（名词化）",
-        "gloss_sub": "形式名词短语",
+        "gloss_main": "重",
+        "gloss_sub": "原因从句",
         "phrase": true
       },
       {
@@ -104053,7 +103532,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "様でした"
+        "src_seg": "様でした",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -104139,7 +103619,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "もうすぐゴールデンワィークですね"
+        "src_seg": "もうすぐゴールデンワィークですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -104384,7 +103865,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -106093,7 +105575,8 @@
         "underline_span": "full",
         "src_seg": "そうか",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -106144,7 +105627,8 @@
             "kanji": "ないな",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -107251,17 +106735,7 @@
     "sentence_romaji": "ba san wa totemo jouzu ni repooto o matomemashita.",
     "source_id": "b4_31_3",
     "natural_translation": "小马出色地整理了报告。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「馬さんが とても上手にレポートをまとめました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "马（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -107461,17 +106935,7 @@
     "sentence_romaji": "ri san wa kuru deshou ka.",
     "source_id": "b4_31_4",
     "natural_translation": "小李来吗？",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 来るでしょうか」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -107872,7 +107336,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -109019,7 +108484,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "あります"
+        "src_seg": "あります",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -109247,7 +108713,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "できないんです"
+        "src_seg": "できないんです",
+        "suffix": "。"
       },
       {
         "id": "c13",
@@ -110265,7 +109732,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうです"
+        "src_seg": "そうです",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -111046,7 +110514,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "できます"
+        "src_seg": "できます",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -111229,7 +110698,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -111574,7 +111044,8 @@
           "id": "c6",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -112203,17 +111674,7 @@
     "sentence_romaji": "ba san no musuko san wa kotoshi shougakkou ni nyuugakusuru sou desu.",
     "source_id": "b4_32_4",
     "natural_translation": "听说小马的儿子今年上小学。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「息子さんが 馬さんの今年小学校に入学するそうです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c3",
-          "label": "儿子（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -113976,7 +113437,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "気さくな人ですよ"
+        "src_seg": "気さくな人ですよ",
+        "suffix": "。"
       },
       {
         "id": "c12",
@@ -115557,7 +115019,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "するそうです"
+        "src_seg": "するそうです",
+        "suffix": "。"
       },
       {
         "id": "c11",
@@ -116248,17 +115711,7 @@
     "sentence_romaji": "mori san wa boonasu o zenbu tsukatteshimaimashita.",
     "source_id": "b4_33_3",
     "natural_translation": "森先生把奖金都花光了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが ボーナスを全部使ってしまいました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -116402,17 +115855,7 @@
     "sentence_romaji": "kono keeki wa totemo oishisou desu.",
     "source_id": "b4_33_4",
     "natural_translation": "这个蛋糕看上去很好吃。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このケーキが とてもおいしそうです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这蛋糕（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -117859,7 +117302,8 @@
             "kanji": "しぶり",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -119143,17 +118587,7 @@
     "sentence_romaji": "oota san wa chuugokugo de tegami o kaitemimashita.",
     "source_id": "b4_34_3",
     "natural_translation": "太田先生试着用汉语写了（一封）信。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「太田さんが 中国語で手紙を書いてみました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "太田（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -120729,7 +120163,8 @@
             "kanji": "べておいてください",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -120888,7 +120323,8 @@
             "kanji": "ってしまいました",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -121395,7 +120831,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -122026,7 +121463,7 @@
         "underline_span": "full",
         "src_seg": "降ったら",
         "kind": "body",
-        "gloss_main": "下（雨",
+        "gloss_main": "下（雨）",
         "gloss_sub": "（たら：如果…／…的时候）",
         "ruby_parts": [
           {
@@ -122192,7 +121629,8 @@
           "id": "c5",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -122229,7 +121667,7 @@
         "src_seg": "帰っても",
         "kind": "body",
         "gloss_main": "回来",
-        "gloss_sub": "（て形＋も：许可句的条件）",
+        "gloss_sub": "て形＋も（即使…也）",
         "ruby_parts": [
           {
             "kanji": "帰",
@@ -122373,7 +121811,7 @@
         "src_seg": "続けてください",
         "kind": "body",
         "gloss_main": "继续",
-        "gloss_sub": "（可能・て形）",
+        "gloss_sub": "动词・Ⅱ类（て形）",
         "ruby_parts": [
           {
             "kanji": "続",
@@ -122489,17 +121927,7 @@
     "sentence_romaji": "kotoshi no natsuyasumi wa mikka dake desu.",
     "source_id": "b4_35_3",
     "natural_translation": "今年的暑假只有三天。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「今年の夏休みが ３日だけです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "今年的暑假（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -122717,17 +122145,7 @@
     "sentence_romaji": "kaigishitsu ni wa ri san shika imasen.",
     "source_id": "b4_35_4",
     "natural_translation": "会议室只有小李一个人。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「会議室にが 李さんしかいません」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "会议室（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -123055,7 +122473,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "元気がないね"
+        "src_seg": "元気がないね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -125790,17 +125209,7 @@
     "sentence_romaji": "kono shashin wa pasupooto no shinsei ni tsukaimasu.",
     "source_id": "b4_36_2",
     "natural_translation": "这张照片申请护照用。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「この写真が パスポートの申請に使います」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这照片（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -126128,17 +125537,7 @@
     "sentence_romaji": "chou san wa mainichi o sake o nondebakariimasu.",
     "source_id": "b4_36_3",
     "natural_translation": "小张（整天）光喝酒。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「張さんが 毎日お酒を飲んでばかりいます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小张（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -128289,7 +127688,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうなんですよ"
+        "src_seg": "そうなんですよ",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -128519,7 +127919,8 @@
             "kanji": "していました",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c11",
@@ -128829,7 +128230,8 @@
         "underline_span": "full",
         "src_seg": "いいえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -129289,7 +128691,8 @@
         "underline_span": "full",
         "src_seg": "ほんと",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -129748,7 +129151,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -130014,7 +129418,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "まだまだです"
+        "src_seg": "まだまだです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -130246,7 +129651,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "行きますよ"
+        "src_seg": "行きますよ",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -130943,7 +130349,8 @@
           "id": "c4",
           "label": "我们（双方）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「我们（双方）」。"
     },
     "chunks": [
       {
@@ -131109,7 +130516,8 @@
           "id": "c7",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -132527,7 +131935,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "大きいですね"
+        "src_seg": "大きいですね",
+        "suffix": "。"
       },
       {
         "id": "c9",
@@ -133594,7 +133003,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -135233,7 +134643,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -135741,17 +135152,7 @@
     "sentence_romaji": "chin san wa mainichi eijishinbun o yomu you ni shiteimasu.",
     "source_id": "b4_38_4",
     "natural_translation": "老陈坚持每天看英语报纸。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「陳さんが 毎日英字新聞を読むようにしています」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "陈先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -136168,7 +135569,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "大丈夫ですよ"
+        "src_seg": "大丈夫ですよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -137890,7 +137292,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうなんです"
+        "src_seg": "そうなんです",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -138437,7 +137840,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "分かりました"
+        "src_seg": "分かりました",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -138642,7 +138046,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "大丈夫です"
+        "src_seg": "大丈夫です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -139477,7 +138882,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -139930,17 +139336,7 @@
     "sentence_romaji": "ri san wa isoide kaetteikimashita.",
     "source_id": "b4_39_3",
     "natural_translation": "小李急急慢慢地回去了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 急いで帰っていきました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -140513,7 +139909,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -141641,7 +141038,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "言います"
+        "src_seg": "言います",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -142236,7 +141634,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "立派な建物ですね"
+        "src_seg": "立派な建物ですね",
+        "suffix": "。"
       },
       {
         "id": "c9",
@@ -142381,7 +141780,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "入れますよ"
+        "src_seg": "入れますよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -143290,7 +142690,8 @@
         "underline_span": "full",
         "src_seg": "そうそう",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -143716,7 +143117,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -143972,17 +143374,7 @@
     "sentence_romaji": "mori san wa kaigi no shiryou o soroete iru tokoro desu",
     "source_id": "b4_40_2",
     "natural_translation": "森先生正在整理会议资料。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「森さんが 会議の資料をそろえているところです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "森先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -144311,17 +143703,7 @@
     "sentence_romaji": "ba san wa, ima, kuukou ni tsuita tokoro desu",
     "source_id": "b4_40_3",
     "natural_translation": "小马现在刚刚到达机场。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「馬さんが 今空港に着いたところです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "马（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -144588,17 +143970,7 @@
     "sentence_romaji": "kono monoreeru wa kyonen kaitsuushita bakari desu",
     "source_id": "b4_40_4",
     "natural_translation": "这条单轨铁路是去年刚开通的。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このモノレールが 去年開通したばかりです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这单轨铁路（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -145510,7 +144882,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "調べているところです"
+        "src_seg": "調べているところです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -146353,7 +145726,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -146434,7 +145808,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "すばらしかったです"
+        "src_seg": "すばらしかったです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -147363,7 +146738,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -147391,7 +146767,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "よかった"
+        "src_seg": "よかった",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -147626,7 +147003,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "買ってきますよ"
+        "src_seg": "買ってきますよ",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -148281,17 +147659,7 @@
     "sentence_romaji": "ri san wa buchou ni homeraremashita.",
     "source_id": "b4_41_1",
     "natural_translation": "小李受到部长的表扬",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「李さんが 部長にほめられました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小李（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -148433,17 +147801,7 @@
     "sentence_romaji": "ba san wa mori san ni kamera o kowasaremashita.",
     "source_id": "b4_41_2",
     "natural_translation": "小马让森先生把照相机给弄坏了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「馬さんが 森さんにカメラを壊されました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "马（敬称）（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -148626,17 +147984,7 @@
     "sentence_romaji": "chin san wa katte ita kotori ni nigeraremashita.",
     "source_id": "b4_41_3",
     "natural_translation": "老陈养的小鸟飞走了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「陳さんが 飼っていた小鳥に逃げられました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "陈先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -149017,7 +148365,8 @@
         "underline_span": "full",
         "src_seg": "どうしたんだ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -149089,7 +148438,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -149431,7 +148781,8 @@
         "underline_span": "full",
         "src_seg": "へえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -149872,7 +149223,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -150142,7 +149494,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "様でした"
+        "src_seg": "様でした",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -151383,7 +150736,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "参りましたよ"
+        "src_seg": "参りましたよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -151714,7 +151068,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうなんです"
+        "src_seg": "そうなんです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -152087,7 +151442,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -152665,17 +152021,7 @@
     "sentence_romaji": "mezamashi o kaketeoita no ni, kesa wa okiraremasen deshita.",
     "source_id": "b4_42_2",
     "natural_translation": "尽管上了闹钟，今天早上还是没起来。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「今朝が 目覚ましをかけておいたのに起きられませんでした」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c3",
-          "label": "今天早晨（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -152937,17 +152283,7 @@
     "sentence_romaji": "kaigi wa 5 ji made desu kara, mousugu owaru hazu desu.",
     "source_id": "b4_42_3",
     "natural_translation": "会议5点钟结束，应该快完了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「会議が ５時までですからもうすぐ終わるはずです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "会议（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -153908,7 +153244,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いけませんね"
+        "src_seg": "いけませんね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -154800,7 +154137,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -155427,7 +154765,8 @@
         "underline_span": "full",
         "src_seg": "こちらこそ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -155575,7 +154914,8 @@
             "kanji": "してみます",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -155779,7 +155119,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "変ですね"
+        "src_seg": "変ですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -156150,7 +155491,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですよね"
+        "src_seg": "そうですよね",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -156351,7 +155693,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "届けたんです"
+        "src_seg": "届けたんです",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -156879,7 +156222,8 @@
         "underline_span": "full",
         "src_seg": "すみません",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -156940,7 +156284,8 @@
             "kanji": "いていました",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -157063,7 +156408,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうだったんですか"
+        "src_seg": "そうだったんですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -157120,17 +156466,7 @@
     "sentence_romaji": "chin san wa musuko o amerika ni ryuugakusasemasu.",
     "source_id": "b4_43_1",
     "natural_translation": "老陈让儿子去美国留学。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「陳さんが 息子をアメリカに留学させます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "陈先生（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -157309,17 +156645,7 @@
     "sentence_romaji": "buchou wa oota san ni repooto o kakasemashita.",
     "source_id": "b4_43_2",
     "natural_translation": "部长让太田先生写报告。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「部長が 太田さんにレポートを書かせました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "部长（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -157507,7 +156833,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -157671,17 +156998,7 @@
     "sentence_romaji": "kono boorupen wa totemo kakiyasui desu.",
     "source_id": "b4_43_4",
     "natural_translation": "这个圆珠笔很好用。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「このボールペンが とても書きやすいです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这圆珠笔（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -158062,7 +157379,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "お手伝いですか"
+        "src_seg": "お手伝いですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -158440,7 +157758,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "大丈夫です"
+        "src_seg": "大丈夫です",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -158723,7 +158042,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "いいですよ"
+        "src_seg": "いいですよ",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -161980,7 +161300,8 @@
           "id": "c4",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -162290,17 +161611,7 @@
     "sentence_romaji": "ono san wa mori san ga suki mitai desu.",
     "source_id": "b4_44_2",
     "natural_translation": "小野女士好像喜欢森先生。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「小野さんが 森さんが好きみたいです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "小野女士（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -162463,17 +161774,7 @@
     "sentence_romaji": "kondo no shain ryokou wa kankoku e iku rashii desu.",
     "source_id": "b4_44_3",
     "natural_translation": "下次的全社旅行好像是去韩国。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「旅行が 今度の社員韓国へ行くらしいです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c2",
-          "label": "旅行（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -162759,7 +162060,8 @@
           "id": "c5",
           "label": "说话人（我）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「说话人（我）」。"
     },
     "chunks": [
       {
@@ -163267,7 +162569,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "暑いですね"
+        "src_seg": "暑いですね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -163692,7 +162995,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -163900,7 +163204,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -165898,7 +165203,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "そうなんです"
+        "src_seg": "そうなんです",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -166125,7 +165431,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -166684,13 +165991,13 @@
       },
       {
         "id": "c3",
-        "text": "読んでいたの",
-        "romaji": "yondeita no",
-        "particle": "で",
-        "particle_color": "indigo",
-        "particle_name": "格助词（活动场所／手段）",
-        "particle_desc": "【で】标记「事情展开的舞台」或「所用的手段材料」。与に的关键区别：に是静态归着点，で是动态活动范围。食堂で食べる（在食堂吃·动作）と食堂にある（在食堂·存在），两个「在」日语分得很清楚。",
-        "underline_color": "indigo",
+        "text": "読んでいた",
+        "romaji": "yondeita",
+        "particle": "ので",
+        "particle_color": "cyan",
+        "particle_name": "接续助词（原因）",
+        "particle_desc": "【ので】接在简体小句后表原因，语气比「から」更客观、委婉。",
+        "underline_color": "cyan",
         "underline_span": "full",
         "src_seg": "読んでいたので",
         "kind": "body",
@@ -166703,11 +166010,6 @@
           {
             "type": "ruby",
             "kanji": "んでいた",
-            "kana": ""
-          },
-          {
-            "type": "ruby",
-            "kanji": "の",
             "kana": ""
           }
         ],
@@ -166784,8 +166086,8 @@
             "body_read": "の"
           }
         ],
-        "gloss_main": "读（名词化）",
-        "gloss_sub": "形式名词短语",
+        "gloss_main": "读",
+        "gloss_sub": "原因从句",
         "phrase": true
       },
       {
@@ -166898,17 +166200,7 @@
     "sentence_romaji": "oishiishi, tegarudashi, watashi wa reitoushokuhin o yoku tabemasu.",
     "source_id": "b4_45_3",
     "natural_translation": "又好吃，又简便，我经常吃冷冻食品。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「わたしが おいしいし手軽だし冷凍食品をよく食べます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c3",
-          "label": "我（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -167126,17 +166418,7 @@
     "sentence_romaji": "kono hon wa yomeba yomu hodo omoshiroi desu.",
     "source_id": "b4_45_4",
     "natural_translation": "这本书越读越有意思。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「この本が 読めば読むほど面白いです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这书（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -167977,7 +167259,8 @@
             "kanji": "大変",
             "kana": "たいへん"
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -168760,7 +168043,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "見えてきましたよ"
+        "src_seg": "見えてきましたよ",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -169333,7 +168617,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "ひどくなりそうですね"
+        "src_seg": "ひどくなりそうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -169423,7 +168708,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -169561,7 +168847,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "入りましょう"
+        "src_seg": "入りましょう",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -169838,7 +169125,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -169956,7 +169244,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "ライトアップされていますね"
+        "src_seg": "ライトアップされていますね",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -170507,7 +169796,8 @@
         "underline_span": "full",
         "src_seg": "ええ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -170577,7 +169867,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "いい所です"
+        "src_seg": "いい所です",
+        "suffix": "。"
       },
       {
         "id": "c6",
@@ -171399,17 +170690,7 @@
     "sentence_romaji": "kore wa yawarakakute, marude honmono no kegawa no you desu.",
     "source_id": "b4_46_1",
     "natural_translation": "这个软乎乎的，好像真的毛皮一样。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「これが 柔らかくてまるで本物の毛皮のようです」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这个（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -171685,17 +170966,7 @@
     "sentence_romaji": "kono kimono wa ikanimo nihonrashii gara desu ne.",
     "source_id": "b4_46_2",
     "natural_translation": "这件和服的花纹呈典型的日本式。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「この着物が いかにも日本らしい柄ですね」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "这和服（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -172835,7 +172106,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "本当に"
+        "src_seg": "本当に",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -173379,7 +172651,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですね"
+        "src_seg": "そうですね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -173683,7 +172956,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "買うそうだね"
+        "src_seg": "買うそうだね",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -174728,7 +174002,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "ありますよね"
+        "src_seg": "ありますよね",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -175873,17 +175148,7 @@
     "sentence_romaji": "shuu sensei wa ashita nihon e ikaremasu.",
     "source_id": "b4_47_1",
     "natural_translation": "周老师明天去日本。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「先生が 周明日日本へ行かれます」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c2",
-          "label": "老师（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -176082,17 +175347,7 @@
     "sentence_romaji": "okyaku sama wa mou o kaeri ni narimashita.",
     "source_id": "b4_47_2",
     "natural_translation": "客人已经回去了。",
-    "zero_subject": {
-      "symbol": "Ø",
-      "particle": "が",
-      "tooltip": "【Ø が】深层主语被「は」吸收了。完整深层结构是「お客様が もうお帰りになりました」——が 标记主格，は 把这个主格成分提升为话题，让它同时兼任\"我们要谈的对象\"和\"动作的当事者\"。所以这里没有省略任何成分：主语就在 は 前面，只是它一个人打了两个角色。这正是「李さんは中国人です」和「李さんが中国人です」两句都能成立、但语气不同的根源：前者是\"关于小李，我告诉你他是中国人\"，后者是\"（你问谁？）是小李这个人\"。",
-      "targets": [
-        {
-          "id": "c1",
-          "label": "来宾（＝话题，は 吸收了 が）"
-        }
-      ]
-    },
+    "zero_subject": null,
     "chunks": [
       {
         "id": "c1",
@@ -176283,7 +175538,8 @@
           "id": "c4",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -176410,7 +175666,8 @@
           "id": "c4",
           "label": "听话人（你）"
         }
-      ]
+      ],
+      "short_hint": "句中省略了主语，结合上下文通常指「听话人（你）」。"
     },
     "chunks": [
       {
@@ -176891,7 +176148,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "まだです"
+        "src_seg": "まだです",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -177433,7 +176691,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "部長ですか"
+        "src_seg": "部長ですか",
+        "suffix": "。"
       },
       {
         "id": "c5",
@@ -178090,7 +177349,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "よかったです"
+        "src_seg": "よかったです",
+        "suffix": "。"
       },
       {
         "id": "c7",
@@ -178950,7 +178210,8 @@
             "kanji": "しよう",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -180346,7 +179607,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": true,
-        "src_seg": "拝見しました"
+        "src_seg": "拝見しました",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -181055,7 +180317,8 @@
             "kanji": "いたしました",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -181151,7 +180414,8 @@
         "underline_span": "full",
         "src_seg": "おはようございます",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -181184,7 +180448,8 @@
         "underline_span": "full",
         "kind": "predicate",
         "inflection": false,
-        "src_seg": "山田です"
+        "src_seg": "山田です",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -181501,7 +180766,8 @@
         "underline_span": "full",
         "src_seg": "いえ",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -181893,7 +181159,8 @@
         "underline_span": "full",
         "src_seg": "ありがとうございます",
         "kind": "body",
-        "ruby": ""
+        "ruby": "",
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -182007,7 +181274,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "そうですか"
+        "src_seg": "そうですか",
+        "suffix": "。"
       },
       {
         "id": "c4",
@@ -182362,7 +181630,8 @@
             "kanji": "いたしました",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c2",
@@ -183036,7 +182305,8 @@
         "underline_color": "slate",
         "underline_span": "full",
         "kind": "final",
-        "src_seg": "期待していますよ"
+        "src_seg": "期待していますよ",
+        "suffix": "。"
       },
       {
         "id": "c3",
@@ -183099,7 +182369,8 @@
             "kanji": "いします",
             "kana": ""
           }
-        ]
+        ],
+        "suffix": "。"
       },
       {
         "id": "c3",

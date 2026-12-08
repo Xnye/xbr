@@ -20,6 +20,10 @@ const JapaneseTTS = (function () {
   let errorNoticeShown = false;
   let systemVoicesPending = false;   // 是否已在等 voiceschanged 补全声线列表
   const memoryAudioCache = new Map();
+  let sequenceToken = 0;
+  let sequenceTimer = null;
+  let sequenceActive = false;
+  let activeSequenceCallbacks = null;
 
   function notify(msg) {
     if (window.App && typeof window.App.showToast === 'function') {
@@ -119,8 +123,11 @@ const JapaneseTTS = (function () {
     return speechRate;
   }
 
-  function speak(rawText, btnElement) {
-    if (!rawText) return;
+  function speak(rawText, btnElement, options) {
+    if (!rawText) {
+      if (options && typeof options.onDone === 'function') options.onDone();
+      return;
+    }
 
     // 只清标记和空白；标点必须保留，Edge TTS 靠 。，！？ 来生成句读停顿
     const cleanText = rawText
@@ -130,18 +137,24 @@ const JapaneseTTS = (function () {
       .replace(/[\s　]+/g, '')
       .trim();
 
-    if (!cleanText) return;
+    if (!cleanText) {
+      if (options && typeof options.onDone === 'function') options.onDone();
+      return;
+    }
 
-    stop();
+    const preserveSeq = !!(options && options._fromSequence);
+    stop({ preserveSequence: preserveSeq });
 
     if (btnElement) {
       currentPlayingBtn = btnElement;
       btnElement.classList.add('audio-loading');
     }
 
+    const doneCb = options && typeof options.onDone === 'function' ? options.onDone : null;
+
     // 已经确认没有本地 TTS 服务：直接走系统语音，避免每次点都等一遍 404
     if (backendAvailable === false) {
-      speakWebSpeech(cleanText, btnElement, true);
+      speakWebSpeech(cleanText, btnElement, true, doneCb);
       return;
     }
 
@@ -159,6 +172,12 @@ const JapaneseTTS = (function () {
     }
 
     let fallbackStarted = false;
+    let settled = false;
+    const finishItem = () => {
+      if (settled) return;
+      settled = true;
+      if (doneCb) doneCb();
+    };
     const fallback = (err) => {
       if (fallbackStarted) return;
       fallbackStarted = true;
@@ -170,7 +189,7 @@ const JapaneseTTS = (function () {
         currentPlayingBtn = btnElement;
         btnElement.classList.add('audio-loading');
       }
-      speakWebSpeech(cleanText, btnElement, true);
+      speakWebSpeech(cleanText, btnElement, true, finishItem);
     };
 
     currentAudio = audio;
@@ -193,6 +212,7 @@ const JapaneseTTS = (function () {
       audio.removeEventListener('play', onPlayHandler);
       audio.removeEventListener('ended', onEndedHandler);
       audio.removeEventListener('error', onErrorHandler);
+      finishItem();
     };
 
     const onErrorHandler = function (err) {
@@ -257,10 +277,11 @@ const JapaneseTTS = (function () {
    * Web Speech 回退。浏览器首次 getVoices() 可能为空，要等 voiceschanged。
    * 没有日语声线时不假装播放，明确告诉用户。
    */
-  function speakWebSpeech(text, btnElement, fromFallback) {
+  function speakWebSpeech(text, btnElement, fromFallback, onDone) {
     if (!('speechSynthesis' in window)) {
       notify('当前浏览器不支持朗读。');
       resetActiveBtn();
+      if (onDone) onDone();
       return;
     }
 
@@ -288,7 +309,13 @@ const JapaneseTTS = (function () {
         btnElement.classList.add('audio-playing');
       }
 
-      const reset = () => resetActiveBtn();
+      let ended = false;
+      const reset = () => {
+        if (ended) return;
+        ended = true;
+        resetActiveBtn();
+        if (onDone) onDone();
+      };
       utter.onend = reset;
       utter.onerror = () => {
         reset();
@@ -330,11 +357,15 @@ const JapaneseTTS = (function () {
           errorNoticeShown = true;
           notify('当前环境没有日语语音，朗读不可用。');
         }
+        if (onDone) onDone();
       }
     }, 900);
   }
 
-  function stop() {
+  function stop(opts) {
+    if (!(opts && opts.preserveSequence)) {
+      cancelSequenceState(true);
+    }
     if (currentAudio) {
       currentAudio.pause();
       currentAudio.currentTime = 0;
@@ -344,6 +375,80 @@ const JapaneseTTS = (function () {
       window.speechSynthesis.cancel();
     }
     resetActiveBtn();
+  }
+
+  function cancelSequenceState(stopped) {
+    sequenceToken += 1;
+    if (sequenceTimer) {
+      clearTimeout(sequenceTimer);
+      sequenceTimer = null;
+    }
+    if (sequenceActive) {
+      sequenceActive = false;
+      const cb = activeSequenceCallbacks;
+      activeSequenceCallbacks = null;
+      if (cb && typeof cb.onComplete === 'function') {
+        cb.onComplete(!!stopped);
+      }
+    }
+  }
+
+  /**
+   * 顺序连播一组句子/单词。
+   * @param {Array<{text:string, el?:HTMLElement}>} items
+   * @param {{onStart?:Function, onEnd?:Function, onComplete?:Function}} callbacks
+   */
+  function speakSequence(items, callbacks) {
+    stop();
+    if (!Array.isArray(items) || !items.length) {
+      if (callbacks && typeof callbacks.onComplete === 'function') callbacks.onComplete(false);
+      return;
+    }
+    const token = ++sequenceToken;
+    sequenceActive = true;
+    activeSequenceCallbacks = callbacks || null;
+
+    const playAt = (idx) => {
+      if (token !== sequenceToken) return;
+      if (idx >= items.length) {
+        sequenceActive = false;
+        const cb = activeSequenceCallbacks;
+        activeSequenceCallbacks = null;
+        if (cb && typeof cb.onComplete === 'function') cb.onComplete(false);
+        return;
+      }
+      const item = items[idx];
+      if (!item || !item.text) {
+        playAt(idx + 1);
+        return;
+      }
+      if (callbacks && typeof callbacks.onStart === 'function') {
+        callbacks.onStart(idx, item);
+      }
+      speak(item.text, item.el || null, {
+        _fromSequence: true,
+        onDone: () => {
+          if (token !== sequenceToken) return;
+          if (callbacks && typeof callbacks.onEnd === 'function') {
+            callbacks.onEnd(idx, item);
+          }
+          sequenceTimer = setTimeout(() => {
+            sequenceTimer = null;
+            playAt(idx + 1);
+          }, 420);
+        }
+      });
+    };
+
+    playAt(0);
+  }
+
+  function stopSequence() {
+    stop();
+  }
+
+  function isSequencePlaying() {
+    return sequenceActive;
   }
 
   function resetActiveBtn() {
@@ -359,6 +464,9 @@ const JapaneseTTS = (function () {
 
   return {
     speak: speak,
+    speakSequence: speakSequence,
+    stopSequence: stopSequence,
+    isSequencePlaying: isSequencePlaying,
     stop: stop,
     setVoice: setVoice,
     getVoice: getVoice,

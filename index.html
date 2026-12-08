@@ -3,82 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>新标日 · 语法透视读本</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='3' fill='%23a13b2b'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='42' text-anchor='middle' fill='%23faf7f1'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
+  <title>新标日 · 日语精学读本</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23ffffff'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
 
-  <!-- 正文字体异步加载：国内网络访问 fonts.googleapis.com 经常超时，
-       阻塞式 stylesheet 会让整站白屏。失败时回落到系统明朝体。 -->
+  <!-- 异步加载现代日文/中文无衬线字体，避免国内网络超时阻塞首屏 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="css/main.css?v=20261021t">
+  <link rel="stylesheet" href="css/main.css?v=20261208b">
 </head>
 <body class="theme-paper">
 
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-area" role="button" tabindex="0" data-kbd-click aria-label="回到第 1 课" onclick="App.selectLesson(1)" title="回到第 1 课">
+      <div class="brand-area" role="button" tabindex="0" data-kbd-click aria-label="打开课文目录" onclick="App.openDrawer()" title="切换课文">
+        <span class="brand-logo" aria-hidden="true">日</span>
         <span class="brand-title">新标日</span>
-        <span class="brand-subtitle">语法透视读本</span>
+        <span class="brand-lesson-pill" id="header_lesson_pill">第 1 课</span>
       </div>
 
       <div class="nav-actions">
-        <div class="speed-wrap nav-btn" title="朗读语速（慢速由神经语音原生合成，不靠变速播放）">
-          <svg class="speed-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+        <button class="nav-btn progress-pill-btn" id="course_progress_pill" type="button"
+                onclick="App.openDrawer()" title="查看全 48 课学习进度">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="course_progress_text">已学 0/48</span>
+        </button>
+
+        <div class="speed-wrap nav-btn" title="朗读语速">
+          <svg class="speed-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M12 3v18"></path>
             <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
           </svg>
           <select class="speed-select" id="speed_select" aria-label="朗读语速"></select>
-          <svg class="speed-chev" width="10" height="10" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
         </div>
 
         <div class="settings-wrap">
           <button class="nav-btn" id="settings_btn" type="button"
                   aria-expanded="false" aria-controls="settings_panel" title="显示和朗读设置">
-            <span>设置</span>
-            <svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
+            <span>设置</span>
           </button>
 
           <div class="settings-panel" id="settings_panel" hidden>
             <div class="settings-group">
-              <span class="settings-label">显示</span>
-              <button class="opt-btn active" id="xray_toggle" type="button" title="快捷键 X：显示或隐藏语法拆解">
-                <span>语法透视</span>
-              </button>
-              <button class="opt-btn active" id="furi_toggle" type="button" title="快捷键 F：显示或隐藏汉字注音">
-                <span>假名</span>
-              </button>
-              <button class="opt-btn" id="romaji_toggle" type="button" title="快捷键 R：显示或隐藏罗马音">
-                <span>罗马音</span>
-              </button>
-              <button class="opt-btn active" id="trans_toggle" type="button" title="快捷键 T：显示或隐藏中文翻译">
-                <span>中文翻译</span>
-              </button>
-            </div>
-            <div class="settings-group">
-              <span class="settings-label">版面</span>
-              <!-- 纸白 / 黑板是二选一，不是开与关，所以用分段选择而不是开关 -->
-              <div class="seg" role="radiogroup" aria-label="版面">
-                <button class="seg-btn" id="theme_paper" type="button" role="radio"
-                        data-theme="paper" aria-checked="true" title="快捷键 M：切换版面">纸白</button>
-                <button class="seg-btn" id="theme_dark" type="button" role="radio"
-                        data-theme="dark" aria-checked="false" title="快捷键 M：切换版面">黑板</button>
+              <span class="settings-label">显示选项</span>
+              <div class="settings-grid">
+                <button class="opt-btn active" id="xray_toggle" type="button" title="快捷键 X：开启或关闭成分高亮">
+                  <span>成分高亮</span>
+                </button>
+                <button class="opt-btn active" id="furi_toggle" type="button" title="快捷键 F：显示或隐藏汉字注音">
+                  <span>假名注音</span>
+                </button>
+                <button class="opt-btn" id="romaji_toggle" type="button" title="快捷键 R：显示或隐藏罗马音">
+                  <span>罗马音</span>
+                </button>
+                <button class="opt-btn active" id="trans_toggle" type="button" title="快捷键 T：显示或隐藏中文翻译">
+                  <span>中文翻译</span>
+                </button>
               </div>
             </div>
             <div class="settings-group">
-              <span class="settings-label">朗读</span>
+              <span class="settings-label">外观主题</span>
+              <div class="seg" role="radiogroup" aria-label="外观主题">
+                <button class="seg-btn" id="theme_paper" type="button" role="radio"
+                        data-theme="paper" aria-checked="true" title="快捷键 M：切换主题">浅色</button>
+                <button class="seg-btn" id="theme_dark" type="button" role="radio"
+                        data-theme="dark" aria-checked="false" title="快捷键 M：切换主题">深色</button>
+              </div>
+            </div>
+            <div class="settings-group">
+              <span class="settings-label">发音人</span>
               <select class="voice-select-pill" id="voice_select" title="选择发音">
                 <option value="ja-JP-NanamiNeural">七海（女声）</option>
                 <option value="ja-JP-KeitaNeural">庆太（男声）</option>
@@ -88,11 +91,11 @@
           </div>
         </div>
 
-        <button class="nav-btn" id="open_drawer_btn" title="打开课文目录"
+        <button class="nav-btn primary-nav-btn" id="open_drawer_btn" title="打开课文目录"
                 aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer_panel">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
           <span>目录</span>
@@ -113,9 +116,13 @@
   <div class="drawer-backdrop" id="drawer_backdrop">
     <div class="drawer-panel" id="drawer_panel" role="dialog" aria-modal="true" aria-labelledby="drawer_title">
       <div class="drawer-header">
-        <span class="drawer-title" id="drawer_title">新版标准日本语 · 目录</span>
+        <div>
+          <span class="drawer-title" id="drawer_title">新版标准日本语</span>
+          <span class="drawer-subtitle">全 48 课目录</span>
+        </div>
         <button class="drawer-close-btn" id="close_drawer_btn" aria-label="关闭目录">&times;</button>
       </div>
+      <div class="drawer-progress-wrap" id="drawer_progress"></div>
       <div class="drawer-search-box">
         <input type="search" class="drawer-search-input" id="drawer_search_input"
                aria-label="搜索课文、人物或语法" placeholder="搜索课文标题、人物、语法词…" />
@@ -124,9 +131,9 @@
     </div>
   </div>
 
-  <script src="js/romaji.js?v=20261018j"></script>
-  <script src="js/tts.js?v=20261020m"></script>
-  <script src="js/diagram.js?v=20261019k"></script>
-  <script src="js/app.js?v=20261021t"></script>
+  <script src="js/romaji.js?v=20261208a"></script>
+  <script src="js/tts.js?v=20261208a"></script>
+  <script src="js/diagram.js?v=20261208a"></script>
+  <script src="js/app.js?v=20261208b"></script>
 </body>
 </html>

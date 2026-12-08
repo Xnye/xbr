@@ -38,6 +38,12 @@ HARD_PATTERN = re.compile(
 
 # 中文题干里的半角括号统一成全角：混排时（您）比(您)更像中文正文。
 _ASCII_PAREN = re.compile(r'\(([^()]*)\)')
+_FUTURE_LESSON_RE = re.compile(r'第\s*(\d+)\s*课')
+
+
+def is_future_lesson(src, current_lesson):
+    m = _FUTURE_LESSON_RE.search(src or '')
+    return bool(m and int(m.group(1)) > current_lesson)
 
 
 def clean_zh(zh):
@@ -100,12 +106,14 @@ def main():
             'id': e['id'],
             'pattern': e['pattern'],
             'category': e.get('category', ''),
-        } for e in entries]
+        } for e in entries if not e.get('concept')]
 
         raw = []
         seen = set()
         for e in entries:
             for x in e.get('examples') or []:
+                if is_future_lesson(x.get('src', ''), num):
+                    continue
                 jp = x.get('jp') or ''
                 zh = clean_zh(x.get('zh'))
                 if not jp or not zh:
