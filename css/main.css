@@ -7,6 +7,7 @@
 :root {
   --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
   --font-sc: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-explain: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   /* 浅色暖纸主题（对齐 xnye.github.io） */
@@ -90,6 +91,10 @@ body.theme-dark {
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -132,6 +137,27 @@ input:focus-visible {
 
 .jp-text, ruby, rt, .u-chunk-jp, .dlg-jp {
   font-family: var(--font-jp);
+}
+
+/* 解释性文本统一使用衬线体，与日语正文及界面控件清晰区分 */
+.goal-text,
+.gdeep-essence,
+.gd-prose,
+.gd-list,
+.gd-note,
+.gd-pit-why,
+.gd-a,
+.gd-legacy-box,
+.diagram-subpanel.is-note,
+.detail-full-text,
+.inspector-p-gloss,
+.narration-banner {
+  font-family: var(--font-explain);
+  line-height: 1.7;
+}
+
+.inline-more-btn {
+  font-family: var(--font-sc);
 }
 
 ruby {
@@ -272,6 +298,21 @@ body.theme-dark .site-header {
 .primary-nav-btn {
   border: 1px solid var(--rule-strong);
   color: var(--text-main);
+}
+
+.quick-toggle-btn {
+  font-size: 0.76rem;
+  height: 28px;
+  padding: 0 0.45rem;
+  color: var(--text-faint);
+  border: 1px solid transparent;
+}
+
+.quick-toggle-btn.active {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+  border-color: var(--rule-strong);
+  font-weight: 600;
 }
 
 .progress-pill-btn {
@@ -990,6 +1031,17 @@ body.theme-dark .site-header {
   color: var(--text-muted);
 }
 
+.inspector-speak-btn {
+  width: 22px;
+  height: 22px;
+}
+
+.empty-inline-note {
+  padding: 0.7rem 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .inline-more-btn {
   font-size: 0.72rem;
   color: var(--text-faint);
@@ -1600,17 +1652,52 @@ button.u-chunk.is-active {
 .gd-pit-compare {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  font-size: 0.86rem;
-  font-weight: 600;
+  gap: 0.24rem;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
-.gd-wrong {
+.gd-pit-line {
+  color: var(--text-main);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.pit-mark {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  margin-right: 0.32rem;
+}
+
+.pit-mark.is-wrong { color: var(--danger); }
+.pit-mark.is-right { color: var(--success); }
+
+del.pit-del {
   color: var(--danger);
+  background: var(--danger-soft);
   text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  padding: 0.02rem 0.16rem;
+  border-radius: 3px;
+  font-weight: 700;
 }
 
-.gd-right { color: var(--success); }
+ins.pit-ins {
+  color: var(--success);
+  background: var(--success-soft);
+  text-decoration: none;
+  padding: 0.02rem 0.16rem;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.pit-ctx {
+  font-family: var(--font-explain);
+  font-size: 0.76rem;
+  color: var(--text-faint);
+  font-weight: 400;
+  margin: 0 0.22rem;
+}
 
 .gd-pit-why {
   margin-top: 0.28rem;
@@ -1940,11 +2027,39 @@ button.u-chunk.is-active {
 }
 
 .quiz-opt-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   padding: 0.62rem 0.45rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--rule-strong);
   font-size: 1.02rem;
   font-weight: 700;
+}
+
+.opt-key {
+  position: absolute;
+  left: 0.42rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.quiz-round-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-size: 0.84rem;
+  flex-wrap: wrap;
 }
 
 .quiz-opt-btn:hover:not(:disabled) {
@@ -2255,15 +2370,11 @@ button.u-chunk.is-active {
   flex-wrap: wrap;
 }
 
-.complete-text h3 {
-  font-size: 0.96rem;
-  font-weight: 700;
-}
-
-.complete-text p {
+.complete-label {
+  font-family: var(--font-mono);
   font-size: 0.82rem;
+  font-weight: 600;
   color: var(--text-muted);
-  margin-top: 0.12rem;
 }
 
 .complete-actions {
@@ -2469,7 +2580,7 @@ body.drawer-open { overflow: hidden; }
 /* ---------- 13. 手机端高屏效布局（左右仅留 14px，无套娃） ---------- */
 @media (max-width: 720px) {
   .header-inner { padding: 0.52rem 14px; gap: 0.35rem; }
-  .progress-pill-btn { display: none; }
+  .progress-pill-btn, .quick-toggle-btn { display: none; }
   .nav-btn { height: 30px; padding: 0 0.45rem; font-size: 0.78rem; }
   .speed-select { padding: 0 0.25rem 0 1.35rem; font-size: 0.74rem; }
 

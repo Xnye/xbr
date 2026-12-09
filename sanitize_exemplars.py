@@ -28,6 +28,104 @@ def renumber_chunks(chunks):
         ch['id'] = f'c{idx}'
 
 
+LEXICAL_FALSE_SPLITS = {
+    ('こんにち', 'は'),
+    ('こんばん', 'は'),
+    ('にぎや', 'か'),
+    ('しず', 'か'),
+    ('静', 'か'),
+    ('たし', 'か'),
+    ('確', 'か'),
+    ('あたた', 'か'),
+    ('暖', 'か'),
+    ('やわら', 'か'),
+    ('柔ら', 'か'),
+    ('ゆた', 'か'),
+    ('豊', 'か'),
+    ('おだや', 'か'),
+    ('穏や', 'か'),
+    ('あざや', 'か'),
+    ('鮮や', 'か'),
+    ('さわや', 'か'),
+    ('爽や', 'か'),
+    ('こま', 'か'),
+    ('細', 'か'),
+    ('どう', 'も'),
+    ('いか', 'が'),
+    ('ちゃん', 'と'),
+    ('それと', 'も'),
+    ('しか', 'も'),
+    ('最', 'も'),
+    ('先', 'ほど'),
+    ('なん', 'か'),
+    ('お大事', 'に'),
+    ('お元気', 'で'),
+    ('おかげさま', 'で'),
+    ('何', 'か'),
+    ('いつ', 'か'),
+    ('どこ', 'か'),
+    ('だれ', 'か'),
+    ('誰', 'か'),
+}
+
+
+def merge_particle_into_chunk_text(c):
+    p = c.get('particle', '')
+    if not p:
+        return
+    old_text = c.get('text', '')
+    c['text'] = old_text + p
+    if c.get('ruby_parts'):
+        rp = list(c['ruby_parts'])
+        rp.append({'kanji': p, 'kana': ''})
+        c['ruby_parts'] = rp
+    elif c.get('ruby'):
+        c['ruby_parts'] = [
+            {'kanji': old_text, 'kana': c['ruby']},
+            {'kanji': p, 'kana': ''},
+        ]
+        c['ruby'] = ''
+    c['particle'] = ''
+    c['particle_color'] = 'none'
+    c['particle_name'] = ''
+    c['particle_desc'] = ''
+    c['underline_color'] = 'none'
+
+
+def fix_lexical_splits(ex):
+    changed = 0
+    chunks = ex.get('chunks', [])
+    for idx, c in enumerate(chunks):
+        t = c.get('text', '')
+        p = c.get('particle', '')
+        if not p:
+            continue
+        is_init_dewa = (idx == 0 and t == 'で' and p == 'は')
+        if (t, p) in LEXICAL_FALSE_SPLITS or is_init_dewa:
+            merge_particle_into_chunk_text(c)
+            changed += 1
+    return changed
+
+
+def fix_mid_sentence_ka(ex):
+    """把句中表并列选择（パンかお粥）或是否（かどうか）的 か 从句尾疑问绿标改为连接色标。"""
+    changed = 0
+    chunks = ex.get('chunks', [])
+    pred_texts = {'です', 'ます', 'でした', 'ました', 'だ', 'だった', 'ません', 'ありません'}
+    for idx, c in enumerate(chunks):
+        if c.get('particle') == 'か' and idx < len(chunks) - 1:
+            t = c.get('text', '')
+            has_period = '。' in (c.get('suffix') or '') or '？' in (c.get('suffix') or '')
+            if t not in pred_texts and not has_period:
+                if c.get('particle_color') != 'yellow':
+                    c['particle_color'] = 'yellow'
+                    c['underline_color'] = 'yellow'
+                    c['particle_name'] = '并列/不定助词'
+                    c['particle_desc'] = '【か】连接选项表「A 或 B」，或接从句后表「是否…」。'
+                    changed += 1
+    return changed
+
+
 def fix_konnichiwa(ex):
     if ex.get('id') != 'l1_x1_1':
         return False
@@ -188,6 +286,8 @@ def main():
 
     counts = {
         'konnichiwa': 0,
+        'lexical_merged': 0,
+        'mid_ka_recolored': 0,
         'chigaimasu': 0,
         'l35': 0,
         'node': 0,
@@ -199,6 +299,8 @@ def main():
     for ex in data:
         if fix_konnichiwa(ex):
             counts['konnichiwa'] += 1
+        counts['lexical_merged'] += fix_lexical_splits(ex)
+        counts['mid_ka_recolored'] += fix_mid_sentence_ka(ex)
         if fix_chigaimasu(ex):
             counts['chigaimasu'] += 1
         if fix_l35_bugs(ex):

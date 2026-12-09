@@ -6,16 +6,16 @@
   <title>新标日 · 日语精学读本</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23ffffff'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
 
-  <!-- 异步加载现代字体（Noto Sans JP/SC + JetBrains Mono），避免国内网络超时阻塞首屏 -->
+  <!-- 异步加载现代字体（Noto Sans JP/SC + Noto Serif SC + JetBrains Mono），避免国内网络超时阻塞首屏 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="css/main.css?v=20261209c">
+  <link rel="stylesheet" href="css/main.css?v=20261209e">
 </head>
 <body class="theme-paper">
 
@@ -33,6 +33,11 @@
           <span class="progress-dot" aria-hidden="true"></span>
           <span id="course_progress_text">已学 0/48</span>
         </button>
+
+        <button class="nav-btn quick-toggle-btn active" id="quick_furi_btn" type="button"
+                title="快捷键 F：假名注音">假名</button>
+        <button class="nav-btn quick-toggle-btn active" id="quick_trans_btn" type="button"
+                title="快捷键 T：中文译文">译文</button>
 
         <div class="speed-wrap nav-btn" title="朗读语速">
           <svg class="speed-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -133,7 +138,7 @@
 
   <script src="js/romaji.js?v=20261208a"></script>
   <script src="js/tts.js?v=20261208a"></script>
-  <script src="js/diagram.js?v=20261209c"></script>
-  <script src="js/app.js?v=20261209c"></script>
+  <script src="js/diagram.js?v=20261209e"></script>
+  <script src="js/app.js?v=20261209e"></script>
 </body>
 </html>

@@ -27,6 +27,7 @@
   // 阶段局部交互状态（切换课号时重置）
   let vocabFilterPos = 'ALL';
   let vocabBlindMode = false;
+  let vocabUnlearnedOnly = false;
   let dialogueTab = 'basic'; // 'basic' | 'applied'
   let practiceMode = 'particle'; // 'particle' | 'order' | 'flashcard'
   let flashcardListView = false;
@@ -292,12 +293,14 @@
 
     document.body.classList.toggle('hide-furigana', !STATE.furigana);
     updateToggleBtn('furi_toggle', STATE.furigana);
+    updateToggleBtn('quick_furi_btn', STATE.furigana);
 
     document.body.classList.toggle('hide-romaji', !STATE.romaji);
     updateToggleBtn('romaji_toggle', STATE.romaji);
 
     document.body.classList.toggle('hide-translation', !STATE.translation);
     updateToggleBtn('trans_toggle', STATE.translation);
+    updateToggleBtn('quick_trans_btn', STATE.translation);
 
     document.body.classList.toggle('hide-xray', !STATE.xray);
     updateToggleBtn('xray_toggle', STATE.xray);
@@ -318,19 +321,27 @@
   }
 
   // ---------------- 初始化 ----------------
-  function lessonNumberFromHash() {
-    const m = String(window.location.hash || '').match(/^#lesson-(\d+)$/);
+  function parseLocationHash() {
+    const m = String(window.location.hash || '').match(/^#lesson-(\d+)(?:\/([a-z]+))?$/);
     if (!m) return null;
     const n = parseInt(m[1], 10);
-    return n >= 1 && n <= 48 ? n : null;
+    if (n < 1 || n > 48) return null;
+    const st = m[2] && STAGES.some(s => s.key === m[2]) ? m[2] : null;
+    return { lesson: n, stage: st };
   }
 
   function handleHashChange() {
-    const n = lessonNumberFromHash();
-    if (!n && window.location.hash) return;
-    const target = n || 1;
-    if (target === currentLessonNum) return;
-    selectLesson(target, { skipHash: true });
+    const parsed = parseLocationHash();
+    if (!parsed && window.location.hash) return;
+    const targetLesson = parsed ? parsed.lesson : 1;
+    const targetStage = parsed && parsed.stage ? parsed.stage : activeStage;
+    if (targetLesson === currentLessonNum && targetStage === activeStage) return;
+    if (targetLesson !== currentLessonNum) {
+      activeStage = targetStage;
+      selectLesson(targetLesson, { skipHash: true, keepStage: true });
+    } else if (targetStage !== activeStage) {
+      switchStage(targetStage, { skipHash: true });
+    }
   }
 
   function buildIndexes() {
@@ -408,14 +419,16 @@
 
       buildIndexes();
 
-      const hashLesson = lessonNumberFromHash();
+      const parsedHash = parseLocationHash();
       const resume = readResume();
-      if (hashLesson) {
-        currentLessonNum = hashLesson;
+      if (parsedHash) {
+        currentLessonNum = parsedHash.lesson;
       } else if (resume && resume.lesson >= 1 && resume.lesson <= 48) {
         currentLessonNum = resume.lesson;
       }
-      if (resume && resume.lesson === currentLessonNum && STAGES.some(s => s.key === resume.stage)) {
+      if (parsedHash && parsedHash.stage) {
+        activeStage = parsedHash.stage;
+      } else if (resume && resume.lesson === currentLessonNum && STAGES.some(s => s.key === resume.stage)) {
         activeStage = resume.stage;
       } else {
         activeStage = 'vocab';
@@ -470,11 +483,19 @@
   }
 
   function setupEventListeners() {
-    document.getElementById('furi_toggle')?.addEventListener('click', () => {
+    const toggleFuri = () => {
       STATE.furigana = !STATE.furigana;
       localStorage.setItem('xbr_furigana', STATE.furigana);
       applyStateToDOM();
-    });
+    };
+    const toggleTrans = () => {
+      STATE.translation = !STATE.translation;
+      localStorage.setItem('xbr_trans', STATE.translation);
+      applyStateToDOM();
+    };
+
+    document.getElementById('furi_toggle')?.addEventListener('click', toggleFuri);
+    document.getElementById('quick_furi_btn')?.addEventListener('click', toggleFuri);
 
     document.getElementById('romaji_toggle')?.addEventListener('click', () => {
       STATE.romaji = !STATE.romaji;
@@ -482,11 +503,8 @@
       applyStateToDOM();
     });
 
-    document.getElementById('trans_toggle')?.addEventListener('click', () => {
-      STATE.translation = !STATE.translation;
-      localStorage.setItem('xbr_trans', STATE.translation);
-      applyStateToDOM();
-    });
+    document.getElementById('trans_toggle')?.addEventListener('click', toggleTrans);
+    document.getElementById('quick_trans_btn')?.addEventListener('click', toggleTrans);
 
     document.getElementById('xray_toggle')?.addEventListener('click', () => {
       STATE.xray = !STATE.xray;
@@ -602,12 +620,65 @@
         }
       }
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-      if (e.key === 'f' || e.key === 'F') document.getElementById('furi_toggle')?.click();
-      else if (e.key === 'r' || e.key === 'R') document.getElementById('romaji_toggle')?.click();
-      else if (e.key === 't' || e.key === 'T') document.getElementById('trans_toggle')?.click();
-      else if (e.key === 'x' || e.key === 'X') document.getElementById('xray_toggle')?.click();
-      else if (e.key === 'm' || e.key === 'M') {
+      if (e.key === 'f' || e.key === 'F') { toggleFuri(); return; }
+      if (e.key === 'r' || e.key === 'R') { document.getElementById('romaji_toggle')?.click(); return; }
+      if (e.key === 't' || e.key === 'T') { toggleTrans(); return; }
+      if (e.key === 'x' || e.key === 'X') { document.getElementById('xray_toggle')?.click(); return; }
+      if (e.key === 'm' || e.key === 'M') {
         document.querySelector('.seg-btn[data-theme]:not(.selected)')?.click();
+        return;
+      }
+      if (e.key === '[' && currentLessonNum > 1) {
+        e.preventDefault();
+        selectLesson(currentLessonNum - 1, { keepStage: true });
+        return;
+      }
+      if (e.key === ']' && currentLessonNum < 48) {
+        e.preventDefault();
+        selectLesson(currentLessonNum + 1, { keepStage: true });
+        return;
+      }
+
+      // 闯关小测键盘快捷键（零鼠刷题）
+      if (activeStage === 'practice' && paceMode === 'paced') {
+        if (practiceMode === 'particle' && particleQuizState && particleQuizState.questions.length) {
+          const q = particleQuizState.questions[particleQuizState.currentIdx];
+          if (q && q.selected === null && ['1', '2', '3', '4'].includes(e.key)) {
+            const opt = q.options[parseInt(e.key, 10) - 1];
+            if (opt) { e.preventDefault(); answerParticleQuiz(opt); }
+            return;
+          }
+          if (q && q.selected !== null && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+            if (particleQuizState.currentIdx < particleQuizState.questions.length - 1) {
+              e.preventDefault();
+              stepParticleQuiz(1);
+            }
+            return;
+          }
+          if (e.key === 'ArrowLeft' && particleQuizState.currentIdx > 0) {
+            e.preventDefault();
+            stepParticleQuiz(-1);
+            return;
+          }
+        } else if (practiceMode === 'flashcard' && !flashcardListView && flashcardState && flashcardState.deck.length) {
+          if (!flashcardState.revealed && e.key === ' ') {
+            e.preventDefault();
+            revealFlashcard();
+            return;
+          }
+          if (flashcardState.revealed) {
+            if (e.key === '1' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              judgeFlashcard(false);
+              return;
+            }
+            if (e.key === '2' || e.key === 'Enter' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              judgeFlashcard(true);
+              return;
+            }
+          }
+        }
       }
     });
   }
@@ -692,19 +763,33 @@
   }
 
   // ---------------- 切课与主渲染 ----------------
+  function syncLocationHash() {
+    const desired = activeStage === 'vocab'
+      ? `#lesson-${currentLessonNum}`
+      : `#lesson-${currentLessonNum}/${activeStage}`;
+    if (window.location.hash !== desired) {
+      history.replaceState(null, '', desired);
+    }
+  }
+
   function selectLesson(num, opts) {
     JapaneseTTS.stop();
     currentLessonNum = num;
     vocabFilterPos = 'ALL';
     vocabBlindMode = false;
+    vocabUnlearnedOnly = false;
     dialogueTab = 'basic';
-    activeStage = 'vocab';
+    if (!opts || !opts.keepStage) {
+      activeStage = (opts && opts.stage) ? opts.stage : 'vocab';
+    }
     particleQuizState = null;
     orderQuizState = null;
     flashcardState = null;
 
     if (!opts || !opts.skipHash) {
-      window.location.hash = `#lesson-${num}`;
+      window.location.hash = activeStage === 'vocab'
+        ? `#lesson-${num}`
+        : `#lesson-${num}/${activeStage}`;
     }
     closeDrawer();
     updateCourseProgressUI();
@@ -749,8 +834,8 @@
             </button>
           </div>
           <div class="hero-nav-btns">
-            ${num > 1 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num - 1})">‹ 上一课</button>` : ''}
-            ${num < 48 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num + 1})">下一课 ›</button>` : ''}
+            ${num > 1 ? `<button type="button" class="hero-nav-btn" title="快捷键 [" onclick="App.selectLesson(${num - 1}, { keepStage: true })">‹ 上一课</button>` : ''}
+            ${num < 48 ? `<button type="button" class="hero-nav-btn" title="快捷键 ]" onclick="App.selectLesson(${num + 1}, { keepStage: true })">下一课 ›</button>` : ''}
           </div>
         </div>
         <h1 class="chapter-title jp-text" lang="ja">${lesson.title_ruby || esc(lesson.title_clean)}</h1>
@@ -811,6 +896,7 @@
     JapaneseTTS.stop();
     markStageDone(currentLessonNum, activeStage);
     activeStage = stageKey;
+    if (!opts || !opts.skipHash) syncLocationHash();
     saveResume({ lesson: currentLessonNum, stage: stageKey, y: 0 });
     renderLesson(currentLessonNum, { preserveQuiz: true });
 
@@ -852,9 +938,12 @@
       availableCats.set(c.key, c.label);
     });
 
-    const filtered = vocabFilterPos === 'ALL'
+    const byPos = vocabFilterPos === 'ALL'
       ? words
       : words.filter(w => posCategoryFor(w.pos).key === vocabFilterPos);
+    const filtered = vocabUnlearnedOnly
+      ? byPos.filter(w => !knownSet.has(w.word_clean))
+      : byPos;
 
     const catPills = [
       { key: 'ALL', label: `全部 (${words.length})` },
@@ -881,16 +970,28 @@
             `).join('')}
           </div>
           <div class="toolbar-actions">
+            <button type="button" id="vocab_unlearned_btn"
+                    class="action-chip ${vocabUnlearnedOnly ? 'is-active' : ''}"
+                    ${knownCount === 0 && !vocabUnlearnedOnly ? 'hidden' : ''}
+                    onclick="App.toggleVocabUnlearned()">
+              只看未熟 (${words.length - knownCount})
+            </button>
             <button type="button" class="action-chip ${vocabBlindMode ? 'is-active' : ''}"
                     onclick="App.toggleVocabBlind()">
-              ${vocabBlindMode ? '👁 显示中文' : '🙈 遮住中文'}
+              ${vocabBlindMode ? '显示中文' : '遮住中文'}
             </button>
             <button type="button" class="action-chip is-primary" id="vocab_play_all_btn"
                     onclick="App.playVocabSequence()">
-              ▶ 连播单词
+              ▶ 连播
             </button>
           </div>
         </div>
+
+        ${!filtered.length && vocabUnlearnedOnly ? `
+          <div class="empty-inline-note">
+            当前筛选下已全部掌握 · <button type="button" class="inline-more-btn" onclick="App.toggleVocabUnlearned()">显示全部</button>
+          </div>
+        ` : ''}
 
         <div class="vocab-grid ${vocabBlindMode ? 'is-blind' : ''}" id="vocab_grid">
           ${filtered.map((w, idx) => {
@@ -930,11 +1031,17 @@
 
         <div class="stage-footer-cta">
           <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('vocab', 'patterns')">
-            下一步：句型精讲 →
+            句型精讲 →
           </button>
         </div>
       </div>
     `;
+  }
+
+  function toggleVocabUnlearned() {
+    JapaneseTTS.stop();
+    vocabUnlearnedOnly = !vocabUnlearnedOnly;
+    renderLesson(currentLessonNum, { preserveQuiz: true });
   }
 
   function setVocabFilter(posKey) {
@@ -973,6 +1080,14 @@
     const knownCount = lesson ? lesson.words.filter(w => set.has(w.word_clean)).length : 0;
     const pill = document.querySelector('.vocab-mastery-pill strong');
     if (pill) pill.textContent = String(knownCount);
+    const unlearnedBtn = document.getElementById('vocab_unlearned_btn');
+    if (unlearnedBtn) {
+      unlearnedBtn.hidden = knownCount === 0 && !vocabUnlearnedOnly;
+      unlearnedBtn.textContent = `只看未熟 (${total - knownCount})`;
+    }
+    if (vocabUnlearnedOnly && isKnown) {
+      renderLesson(currentLessonNum, { preserveQuiz: true });
+    }
     if (knownCount === total && total > 0) {
       showToast('本课单词全部掌握！');
     }
@@ -1054,7 +1169,7 @@
           <h2 class="stage-title">核心例句</h2>
           <div class="toolbar-actions">
             <button type="button" class="action-chip" onclick="App.startBasicSelfTest()">
-              🙈 遮住中文
+              遮住中文
             </button>
             <button type="button" class="action-chip is-primary" id="basic_play_all_btn"
                     onclick="App.playBasicSequence()">
@@ -1075,7 +1190,7 @@
 
       <div class="stage-footer-cta">
         <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('patterns', 'dialogue')">
-          下一步：场景对话 →
+          场景对话 →
         </button>
       </div>
     `;
@@ -1326,6 +1441,97 @@
     `;
   }
 
+  /** 剥离例句首尾的括号语境备注（如“（想说‘面包或粥’）”），避免备注也被红绿染色和画删除线。 */
+  function extractPitfallNotes(raw) {
+    let s = String(raw || '').trim();
+    let lead = '';
+    let trail = '';
+    const mLead = s.match(/^([（(][^）)]+[）)])\s*(.+)$/);
+    if (mLead) {
+      lead = mLead[1];
+      s = mLead[2].trim();
+    }
+    const mTrail = s.match(/^(.+?)\s*([（(][^）)]+[）)])[。.]?$/);
+    if (mTrail && mTrail[1].trim()) {
+      trail = mTrail[2];
+      s = mTrail[1].trim();
+    }
+    return { lead, core: s, trail };
+  }
+
+  /** 字符级最长公共子序列（LCS）最小差异对比：只高亮红/绿差异片段，相同部分保持原色。 */
+  function renderPitfallDiffPair(wrongRaw, rightRaw) {
+    let wParts = extractPitfallNotes(wrongRaw);
+    let rParts = extractPitfallNotes(rightRaw);
+    // 若剥掉括号后两句完全一样（差异本身就在括号读音里，如 なに vs なん），保留原串对比
+    if (wParts.core === rParts.core && (wParts.trail || rParts.trail)) {
+      wParts = { lead: '', core: String(wrongRaw || '').trim(), trail: '' };
+      rParts = { lead: '', core: String(rightRaw || '').trim(), trail: '' };
+    }
+
+    const a = Array.from(wParts.core);
+    const b = Array.from(rParts.core);
+    const m = a.length;
+    const n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+    for (let i = m - 1; i >= 0; i--) {
+      for (let j = n - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+
+    const lcsLen = dp[0][0];
+    const minLen = Math.min(m, n) || 1;
+    // 若两句几乎不是同一句式的最小对比（如解释性文字），不做碎字符高亮，保持正文原色
+    if (lcsLen / minLen < 0.35) {
+      return {
+        wrongHtml: `${wParts.lead ? `<span class="pit-ctx">${esc(wParts.lead)}</span>` : ''}${esc(wParts.core)}${wParts.trail ? `<span class="pit-ctx">${esc(wParts.trail)}</span>` : ''}`,
+        rightHtml: `${rParts.lead ? `<span class="pit-ctx">${esc(rParts.lead)}</span>` : ''}${esc(rParts.core)}${rParts.trail ? `<span class="pit-ctx">${esc(rParts.trail)}</span>` : ''}`
+      };
+    }
+
+    const wOps = [];
+    const rOps = [];
+    const pushOp = (list, type, ch) => {
+      if (list.length && list[list.length - 1].type === type) {
+        list[list.length - 1].text += ch;
+      } else {
+        list.push({ type, text: ch });
+      }
+    };
+
+    let i = 0;
+    let j = 0;
+    while (i < m && j < n) {
+      if (a[i] === b[j]) {
+        pushOp(wOps, 'eq', a[i]);
+        pushOp(rOps, 'eq', b[j]);
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        pushOp(wOps, 'del', a[i++]);
+      } else {
+        pushOp(rOps, 'ins', b[j++]);
+      }
+    }
+    while (i < m) pushOp(wOps, 'del', a[i++]);
+    while (j < n) pushOp(rOps, 'ins', b[j++]);
+
+    const wCoreHtml = wOps.map(op =>
+      op.type === 'del' ? `<del class="pit-del">${esc(op.text)}</del>` : esc(op.text)
+    ).join('');
+    const rCoreHtml = rOps.map(op =>
+      op.type === 'ins' ? `<ins class="pit-ins">${esc(op.text)}</ins>` : esc(op.text)
+    ).join('');
+
+    return {
+      wrongHtml: `${wParts.lead ? `<span class="pit-ctx">${esc(wParts.lead)}</span>` : ''}${wCoreHtml}${wParts.trail ? `<span class="pit-ctx">${esc(wParts.trail)}</span>` : ''}`,
+      rightHtml: `${rParts.lead ? `<span class="pit-ctx">${esc(rParts.lead)}</span>` : ''}${rCoreHtml}${rParts.trail ? `<span class="pit-ctx">${esc(rParts.trail)}</span>` : ''}`
+    };
+  }
+
   function renderPitfalls(pitfalls) {
     return `
       <div class="gd-sec">
@@ -1333,11 +1539,12 @@
         <div class="gd-pitfalls-grid">
           ${pitfalls.map(p => {
             const whyBrief = p.why ? GrammarDiagram.briefText(p.why, 12, 36) : null;
+            const diff = renderPitfallDiffPair(p.wrong, p.right);
             return `
               <div class="gd-pitfall">
                 <div class="gd-pit-compare">
-                  <span class="gd-wrong jp-text" lang="ja">✗ ${esc(p.wrong)}</span>
-                  <span class="gd-right jp-text" lang="ja">✓ ${esc(p.right)}</span>
+                  <span class="gd-pit-line jp-text" lang="ja"><span class="pit-mark is-wrong" aria-hidden="true">✗</span>${diff.wrongHtml}</span>
+                  <span class="gd-pit-line jp-text" lang="ja"><span class="pit-mark is-right" aria-hidden="true">✓</span>${diff.rightHtml}</span>
                 </div>
                 ${whyBrief ? `
                   <div class="gd-pit-why">
@@ -1361,7 +1568,7 @@
     const as = e.answers || [];
     return `
       <div class="gd-sec">
-        <div class="gd-sec-title">快速自检 <span class="gd-sec-hint">点击题目看答案</span></div>
+        <div class="gd-sec-title">快速自检</div>
         ${qs.map((q, i) => `
           <div class="gd-quiz" id="${e.id}_q${i}">
             <button type="button" class="gd-q" aria-expanded="false" onclick="App.toggleQuiz('${e.id}_q${i}')">
@@ -1520,7 +1727,7 @@
         <div class="dialogue-stage-body">${contentHtml}</div>
         <div class="stage-footer-cta">
           <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('dialogue', 'practice')">
-            下一步：闯关小测 →
+            闯关小测 →
           </button>
         </div>
       </div>
@@ -1859,18 +2066,15 @@
       </div>
 
       <section class="lesson-complete-card">
-        <div class="complete-text">
-          <h3>第 ${num} 课学习小站</h3>
-          <p>${(lessonOpeners[String(num)] || {}).takeaway || '完成以上练习后，可以把这一课标记为已掌握。'}</p>
-        </div>
+        <span class="complete-label">L${String(num).padStart(2, '0')} 学习打卡</span>
         <div class="complete-actions">
           <button type="button" class="action-chip ${done ? 'is-active' : ''}"
                   onclick="App.toggleLessonDone(${num}, this)">
-            ${done ? '✓ 本课已掌握' : '✓ 标记本课已学'}
+            ${done ? '✓ 已学' : '标记已学'}
           </button>
           ${num < 48 ? `
             <button type="button" class="next-stage-btn" onclick="App.finishAndNextLesson(${num})">
-              进入第 ${num + 1} 课 →
+              第 ${num + 1} 课 →
             </button>
           ` : ''}
         </div>
@@ -1918,7 +2122,7 @@
         </div>
 
         <div class="quiz-options-grid">
-          ${q.options.map(opt => {
+          ${q.options.map((opt, oi) => {
             let cls = 'quiz-opt-btn jp-text';
             if (isAnswered) {
               if (opt === q.answer) cls += ' is-correct';
@@ -1927,7 +2131,8 @@
             return `
               <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''}
                       onclick="App.answerParticleQuiz('${escapeQuotes(opt)}')">
-                ${esc(opt)}
+                <span class="opt-key" aria-hidden="true">${oi + 1}</span>
+                <span>${esc(opt)}</span>
               </button>
             `;
           }).join('')}
@@ -1936,12 +2141,21 @@
         ${isAnswered ? `
           <div class="quiz-feedback ${isRight ? 'is-right' : 'is-wrong'}">
             <div class="feedback-head">
-              <strong>${isRight ? '✓ 选对了！' : `✗ 正确答案是「${esc(q.answer)}」`}</strong>
+              <strong>${isRight ? '✓ 正确' : `✗ 应填「${esc(q.answer)}」`}</strong>
               <button type="button" class="action-chip" onclick="JapaneseTTS.speak('${escapeQuotes(q.fullJp)}', this)">
-                ${speakerIcon(14)} 听完整句
+                ${speakerIcon(14)} 朗读
               </button>
             </div>
             <p class="feedback-hint">${esc(q.hint)}</p>
+          </div>
+        ` : ''}
+
+        ${answered === qs.length && answered > correct ? `
+          <div class="quiz-round-bar">
+            <span>本组完成：答对 ${correct} / ${qs.length}</span>
+            <button type="button" class="pill-btn is-primary" onclick="App.retryWrongParticleQuiz()">
+              只重练错题 (${qs.length - correct})
+            </button>
           </div>
         ` : ''}
 
@@ -1981,6 +2195,19 @@
     renderLesson(currentLessonNum, { preserveQuiz: true });
   }
 
+  function retryWrongParticleQuiz() {
+    if (!particleQuizState) return;
+    const wrong = particleQuizState.questions
+      .filter(q => q.selected !== null && q.selected !== q.answer)
+      .map(q => Object.assign({}, q, {
+        selected: null,
+        options: shuffleArray(q.options)
+      }));
+    if (!wrong.length) return;
+    particleQuizState = { questions: wrong, currentIdx: 0 };
+    renderLesson(currentLessonNum, { preserveQuiz: true });
+  }
+
   // ---- 模式 2：语序拼句 ----
   function renderOrderQuiz() {
     if (!orderQuizState || !orderQuizState.questions.length) {
@@ -1996,7 +2223,6 @@
       <div class="quiz-box">
         <div class="quiz-progress-row">
           <span>第 ${orderQuizState.currentIdx + 1} / ${qs.length} 题</span>
-          <span>按日语语序把词块拼成完整句子</span>
         </div>
         <div class="quiz-prog-track">
           <div class="quiz-prog-fill" style="width:${Math.round(((orderQuizState.currentIdx + 1) / qs.length) * 100)}%"></div>
@@ -2010,7 +2236,7 @@
                   <button type="button" class="order-tile is-placed jp-text" lang="ja"
                           onclick="App.unpickOrderToken(${i})">${esc(t.label)}</button>
                 `).join('')
-              : `<span class="tray-placeholder">点击下方词块按顺序摆放到这里…</span>`
+              : `<span class="tray-placeholder">…</span>`
             }
           </div>
         </div>
@@ -2154,9 +2380,8 @@
 
           ${!flashcardState.revealed ? `
             <div class="fc-reveal-area">
-              <p class="fc-hint">先自己说出日语，再核对</p>
               <button type="button" class="pill-btn is-primary fc-reveal-btn" onclick="App.revealFlashcard()">
-                显示日语答案
+                显示答案
               </button>
             </div>
           ` : `
@@ -2307,6 +2532,7 @@
     togglePaceMode,
     setVocabFilter,
     toggleVocabBlind,
+    toggleVocabUnlearned,
     onWordCardClick,
     toggleWordKnown,
     playVocabSequence,
@@ -2324,6 +2550,7 @@
     answerParticleQuiz,
     stepParticleQuiz,
     resetParticleQuiz,
+    retryWrongParticleQuiz,
     pickOrderToken,
     unpickOrderToken,
     clearOrderTokens,

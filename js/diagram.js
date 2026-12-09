@@ -72,12 +72,21 @@ const GrammarDiagram = (function () {
     return roleForColor(c);
   }
 
-  function particleSymbol(p) {
+  function symbolForParticle(p, role) {
+    if (p === 'か') {
+      return role === 'link'
+        ? { sym: '∨', label: '或/是否', gloss: 'A 或 B / 是否…' }
+        : { sym: '?', label: '疑问', gloss: '…吗？' };
+    }
     return PARTICLE_SYMBOLS[p] || null;
   }
 
-  function particleBrief(p) {
-    const info = PARTICLE_SYMBOLS[p];
+  function particleSymbol(p, role) {
+    return symbolForParticle(p, role);
+  }
+
+  function particleBrief(p, role) {
+    const info = symbolForParticle(p, role);
     if (!info) return p ? `「${p}」` : '';
     return `${info.sym} ${info.label} · ${info.gloss}`;
   }
@@ -172,11 +181,10 @@ const GrammarDiagram = (function () {
   function renderLegendChips() {
     return `
       <div class="role-legend" aria-label="句子成分符号说明">
-        <span class="role-legend-item"><i class="role-dot role-topic"></i>◎ 话题</span>
-        <span class="role-legend-item"><i class="role-dot role-target"></i>→ 对象</span>
-        <span class="role-legend-item"><i class="role-dot role-link"></i>─ 连接</span>
-        <span class="role-legend-item"><i class="role-dot role-pred"></i>✓ 谓语</span>
-        <span class="role-legend-tip">双底线=嵌套 · 点词看符号</span>
+        <span class="role-legend-item"><i class="role-dot role-topic"></i>◎ 话题/主语</span>
+        <span class="role-legend-item"><i class="role-dot role-target"></i>→ 对象/时空</span>
+        <span class="role-legend-item"><i class="role-dot role-link"></i>─ 连接/修饰</span>
+        <span class="role-legend-item"><i class="role-dot role-pred"></i>✓ 谓语/语气</span>
       </div>
     `;
   }
@@ -187,25 +195,26 @@ const GrammarDiagram = (function () {
   function renderLessonSymbols(lessonNum) {
     const list = (window.exemplarsData || []).filter(e => !e.simple && e.lesson === lessonNum);
     if (!list.length) return '';
-    const seen = new Map(); // particle -> role
+    const seen = new Map(); // key(p:role) -> { p, role }
     for (const ex of list) {
       for (const ch of (ex.chunks || [])) {
-        if (ch.particle && PARTICLE_SYMBOLS[ch.particle] && !seen.has(ch.particle)) {
+        if (ch.particle && PARTICLE_SYMBOLS[ch.particle]) {
           const r = ch.particle_color && ch.particle_color !== 'none'
             ? roleForColor(ch.particle_color)
             : roleForChunk(ch);
-          seen.set(ch.particle, r);
+          const key = ch.particle === 'か' ? `${ch.particle}:${r}` : ch.particle;
+          if (!seen.has(key)) seen.set(key, { p: ch.particle, role: r });
         }
         for (const u of (ch.jp_units || [])) {
-          if (u.type === 'box' && u.particle && PARTICLE_SYMBOLS[u.particle] && !seen.has(u.particle)) {
-            seen.set(u.particle, roleForColor(u.color));
+          if (u.type === 'box' && u.particle && PARTICLE_SYMBOLS[u.particle]) {
+            if (!seen.has(u.particle)) seen.set(u.particle, { p: u.particle, role: roleForColor(u.color) });
           }
         }
       }
     }
     if (!seen.size) return '';
-    const items = [...seen.entries()].slice(0, 8).map(([p, role]) => {
-      const info = PARTICLE_SYMBOLS[p];
+    const items = [...seen.values()].slice(0, 8).map(({ p, role }) => {
+      const info = symbolForParticle(p, role);
       return `
         <span class="sym-item">
           <span class="p-box role-${role}">${esc(p)}</span>
@@ -308,22 +317,54 @@ const GrammarDiagram = (function () {
     return SUBORDINATE_ENDINGS.some(end => full.endsWith(end));
   }
 
+  const COORD_PARTICLES = new Set(['か', 'と', 'や', 'とか']);
+
   function groupClauses(chunks) {
     const groups = [];
     let buf = [];
-    chunks.forEach((ch, idx) => {
+    let i = 0;
+    while (i < chunks.length) {
+      const ch = chunks[i];
+      const chRole = roleForChunk(ch);
+
+      // 并列名词组嵌套：如 パン[か] + お粥[を] -> 外层托起 [を] 的底线
+      if (COORD_PARTICLES.has(ch.particle) && chRole === 'link' && i + 1 < chunks.length) {
+        let j = i;
+        while (
+          j + 1 < chunks.length &&
+          COORD_PARTICLES.has(chunks[j].particle) &&
+          roleForChunk(chunks[j]) === 'link'
+        ) {
+          j++;
+        }
+        const headRole = roleForChunk(chunks[j]);
+        if (j > i && headRole !== 'pred') {
+          if (buf.length) {
+            groups.push({ isClause: false, chunks: buf });
+            buf = [];
+          }
+          groups.push({
+            isClause: true,
+            role: headRole !== 'none' ? headRole : 'link',
+            chunks: chunks.slice(i, j + 1)
+          });
+          i = j + 1;
+          continue;
+        }
+      }
+
       buf.push(ch);
-      const hasMore = idx < chunks.length - 1;
+      const hasMore = i < chunks.length - 1;
       if (hasMore && buf.length >= 2 && isSubordinateCloser(ch)) {
-        const r = roleForChunk(ch);
         groups.push({
           isClause: true,
-          role: r !== 'none' ? r : 'link',
+          role: chRole !== 'none' ? chRole : 'link',
           chunks: buf
         });
         buf = [];
       }
-    });
+      i++;
+    }
     if (buf.length) {
       groups.push({ isClause: false, chunks: buf });
     }
@@ -417,7 +458,7 @@ const GrammarDiagram = (function () {
   }
 
   function renderParticleRow(particle, pRole, fallbackName, rawDesc) {
-    const symInfo = PARTICLE_SYMBOLS[particle];
+    const symInfo = symbolForParticle(particle, pRole);
     const cleanDesc = String(rawDesc || '').replace(/^【[^】]+】\s*/, '').trim();
     const symHtml = symInfo
       ? `<span class="p-sym">${esc(symInfo.sym)}</span>
@@ -483,10 +524,12 @@ const GrammarDiagram = (function () {
       ).join('');
     }
 
+    const chunkSpeech = String(chunk.text || '') + String(chunk.particle || '');
     inspector.className = `chunk-inspector role-${effectiveRole}`;
     inspector.innerHTML = `
       <div class="inspector-head">
         <span class="inspector-word" lang="ja">${buildChunkJpHtml(chunk, true)}${chunk.particle ? `<span class="inspector-join">+</span><span class="p-box role-${effectiveRole}">${esc(chunk.particle)}</span>` : ''}</span>
+        ${chunkSpeech ? `<button type="button" class="icon-btn inspector-speak-btn" title="朗读词块" aria-label="朗读词块" onclick="JapaneseTTS.speak('${esc(chunkSpeech)}', this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>` : ''}
         ${chunk.gloss_main ? `<span class="inspector-gloss">${esc(chunk.gloss_main)}</span>` : ''}
         ${posLabel ? `<span class="inspector-pos">${esc(posLabel)}</span>` : ''}
       </div>
