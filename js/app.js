@@ -15,12 +15,15 @@
 
   // ---------------- 会话状态 ----------------
   let currentLessonNum = 1;
+  let renderedLessonNum = null;
   let activeStage = 'vocab'; // 'vocab' | 'patterns' | 'dialogue' | 'practice'
   let paceMode = localStorage.getItem('xbr_pace_mode') === 'full' ? 'full' : 'paced';
   let activeFilter = '';
   let toastTimer = null;
   let resumeSaveTimer = null;
   let lastDrawerFocus = null;
+  let stageResizeRaf = null;
+  let isFlashcardAnimating = false;
   const lessonSearchIndex = new Map();
   const sentenceZhMap = new Map(); // lessonNum -> Map(normalizedJp -> zh)
 
@@ -512,37 +515,62 @@
       applyStateToDOM();
       // 重新渲染句型精讲区，让基本句立即在纯文本 / 词块高亮间切换
       const y = window.scrollY;
-      renderLesson(currentLessonNum, { preserveQuiz: true });
+      renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
       window.scrollTo({ top: y, behavior: 'auto' });
     });
 
     document.querySelectorAll('.seg-btn[data-theme]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
         const next = btn.dataset.theme;
         if (next === STATE.theme) return;
-        STATE.theme = next;
-        localStorage.setItem('xbr_theme', STATE.theme);
-        applyStateToDOM();
+        const applyTheme = () => {
+          STATE.theme = next;
+          localStorage.setItem('xbr_theme', STATE.theme);
+          applyStateToDOM();
+        };
+        if (window.AppMotion) {
+          window.AppMotion.revealTheme(applyTheme, (e && (e.clientX || e.clientY)) ? e : btn);
+        } else {
+          applyTheme();
+        }
       });
     });
 
     const settingsBtn = document.getElementById('settings_btn');
     const settingsPanel = document.getElementById('settings_panel');
+    const speedBtn = document.getElementById('speed_btn');
+    const speedMenu = document.getElementById('speed_menu');
+    const speedValueEl = document.getElementById('speed_value');
+
+    const isPanelOpen = (el) => !!el && el.classList.contains('is-open');
+
+    const setSettingsOpen = (open) => {
+      if (!settingsBtn || !settingsPanel) return;
+      if (open && isPanelOpen(speedMenu)) setSpeedOpen(false);
+      settingsPanel.classList.toggle('is-open', open);
+      settingsPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    const setSpeedOpen = (open) => {
+      if (!speedBtn || !speedMenu) return;
+      if (open && isPanelOpen(settingsPanel)) setSettingsOpen(false);
+      speedMenu.classList.toggle('is-open', open);
+      speedMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      speedBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
     if (settingsBtn && settingsPanel) {
-      const setPanelOpen = (open) => {
-        settingsPanel.hidden = !open;
-        settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      };
       settingsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setPanelOpen(settingsPanel.hidden);
+        setSettingsOpen(!isPanelOpen(settingsPanel));
       });
       document.addEventListener('click', (e) => {
-        if (!settingsPanel.hidden && !settingsPanel.contains(e.target)) setPanelOpen(false);
+        if (isPanelOpen(settingsPanel) && !settingsPanel.contains(e.target)) setSettingsOpen(false);
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !settingsPanel.hidden) {
-          setPanelOpen(false);
+        if (e.key === 'Escape' && isPanelOpen(settingsPanel)) {
+          setSettingsOpen(false);
           settingsBtn.focus();
         }
       });
@@ -563,25 +591,54 @@
       });
     }
 
-    const speedSelect = document.getElementById('speed_select');
-    if (speedSelect) {
-      const curRate = JapaneseTTS.getRate();
+    if (speedBtn && speedMenu) {
       const steps = JapaneseTTS.getRateSteps();
-      speedSelect.innerHTML = '';
-      steps.forEach(step => {
-        const opt = document.createElement('option');
-        opt.value = String(step.value);
-        opt.textContent = step.label;
-        opt.title = `${step.label} ${step.note}`;
-        if (Math.abs(step.value - curRate) < 0.01) opt.selected = true;
-        speedSelect.appendChild(opt);
+      const renderSpeedMenu = () => {
+        const curRate = JapaneseTTS.getRate();
+        const activeStep = steps.find(s => Math.abs(s.value - curRate) < 0.01) || steps.find(s => s.value === 1.0) || steps[0];
+        if (speedValueEl && activeStep) speedValueEl.textContent = activeStep.label;
+        speedMenu.innerHTML = steps.map(step => {
+          const selected = activeStep && Math.abs(step.value - activeStep.value) < 0.01;
+          return `
+            <button type="button" class="speed-option ${selected ? 'is-selected' : ''}"
+                    role="option" aria-selected="${selected ? 'true' : 'false'}"
+                    data-rate="${step.value}">
+              <span class="speed-opt-rate">${esc(step.label)}</span>
+              <span class="speed-opt-note">${esc(step.note)}</span>
+            </button>`;
+        }).join('');
+      };
+      renderSpeedMenu();
+
+      speedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSpeedOpen(!isPanelOpen(speedMenu));
       });
-      speedSelect.addEventListener('change', (e) => {
-        const rate = parseFloat(e.target.value);
+      speedMenu.addEventListener('click', (e) => {
+        const opt = e.target.closest('.speed-option');
+        if (!opt) return;
+        const rate = parseFloat(opt.dataset.rate);
+        const step = steps.find(s => Math.abs(s.value - rate) < 0.01);
         JapaneseTTS.setRate(rate);
-        showToast(`语速已调至 ${rate}x`);
+        renderSpeedMenu();
+        setSpeedOpen(false);
+        showToast(`语速已调至 ${step ? `${step.label} ${step.note}` : `${rate}x`}`);
+      });
+      document.addEventListener('click', (e) => {
+        if (isPanelOpen(speedMenu) && !speedMenu.contains(e.target)) setSpeedOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isPanelOpen(speedMenu)) {
+          setSpeedOpen(false);
+          speedBtn.focus();
+        }
       });
     }
+
+    window.addEventListener('resize', () => {
+      if (stageResizeRaf) cancelAnimationFrame(stageResizeRaf);
+      stageResizeRaf = requestAnimationFrame(() => syncStageIndicator(true));
+    }, { passive: true });
 
     document.getElementById('open_drawer_btn')?.addEventListener('click', openDrawer);
     document.getElementById('close_drawer_btn')?.addEventListener('click', closeDrawer);
@@ -694,6 +751,17 @@
     document.getElementById('close_drawer_btn')?.focus({ preventScroll: true });
     requestAnimationFrame(() => {
       document.querySelector('.drawer-item.active')?.scrollIntoView({ block: 'center' });
+      if (window.AppMotion) {
+        const items = document.querySelectorAll('#drawer_list .drawer-item');
+        window.AppMotion.staggerVisible(items, {
+          x: 28,
+          y: 0,
+          step: 22,
+          maxItems: 14,
+          duration: 640,
+          viewportOnly: true
+        });
+      }
     });
   }
 
@@ -774,6 +842,8 @@
 
   function selectLesson(num, opts) {
     JapaneseTTS.stop();
+    const prevNum = currentLessonNum;
+    const dir = num >= prevNum ? 1 : -1;
     currentLessonNum = num;
     vocabFilterPos = 'ALL';
     vocabBlindMode = false;
@@ -795,10 +865,59 @@
     updateCourseProgressUI();
     renderDrawerList();
     renderLesson(num);
+    if (window.AppMotion && prevNum !== num) {
+      const root = document.getElementById('lesson_content_root');
+      if (root) {
+        window.AppMotion.enterDirectional(root, dir, { distance: 64, scale: 0.982, duration: 760 });
+      }
+    }
     saveResume({ lesson: num, stage: activeStage, y: 0 });
     if (!opts || opts.scrollTop !== false) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  }
+
+  function syncStageIndicator(instant) {
+    const nav = document.querySelector('.stage-nav');
+    const indicator = document.getElementById('stage_indicator');
+    const activeTab = nav?.querySelector('.stage-tab.is-active');
+    if (!nav || !indicator || !activeTab) return;
+
+    const navRect = nav.getBoundingClientRect();
+    const tabRect = activeTab.getBoundingClientRect();
+    if (tabRect.width <= 0) return;
+
+    if (instant) indicator.classList.add('no-anim');
+    indicator.style.width = `${tabRect.width}px`;
+    indicator.style.transform = `translateX(${tabRect.left - navRect.left}px)`;
+    indicator.classList.add('is-ready');
+    if (instant) {
+      // 强制回流以保证下次切换时平滑滑行
+      void indicator.offsetWidth;
+      indicator.classList.remove('no-anim');
+    }
+  }
+
+  function syncStageBarDOM(num) {
+    const doneStages = new Set(getDoneStages(num));
+    document.querySelectorAll('.stage-nav .stage-tab').forEach(tab => {
+      const key = tab.getAttribute('data-stage');
+      const st = STAGES.find(s => s.key === key);
+      const isActive = activeStage === key;
+      const isVisited = doneStages.has(key);
+      tab.classList.toggle('is-active', isActive);
+      tab.classList.toggle('is-visited', isVisited);
+      const numEl = tab.querySelector('.stage-num');
+      if (numEl && st) numEl.textContent = (isVisited && !isActive) ? '✓' : st.num;
+    });
+
+    const paceBtn = document.querySelector('.pace-mode-btn');
+    if (paceBtn) {
+      paceBtn.setAttribute('aria-pressed', paceMode === 'full' ? 'true' : 'false');
+      paceBtn.title = paceMode === 'full' ? '切换单步专注' : '展开全课';
+      paceBtn.textContent = paceMode === 'full' ? '单步' : '全课';
+    }
+    syncStageIndicator(false);
   }
 
   function renderLesson(num, opts) {
@@ -816,26 +935,55 @@
       flashcardState = buildFlashcardState(num);
     }
 
-    const opener = lessonOpeners[String(num)] || {};
-    const done = isLessonDone(num);
-    const doneStages = new Set(getDoneStages(num));
     const hasBasicc = !!(lesson.basicc && lesson.basicc.length);
     const hasApplied = !!(lesson.context_sections && lesson.context_sections.length);
     if (dialogueTab === 'basic' && !hasBasicc && hasApplied) dialogueTab = 'applied';
+
+    const buildStagesHtml = () => STAGES.map(st => {
+      const visible = paceMode === 'full' || activeStage === st.key;
+      if (!visible) return '';
+      let body = '';
+      if (st.key === 'vocab') body = renderVocabStage(lesson, num);
+      else if (st.key === 'patterns') body = renderPatternsStage(lesson, num);
+      else if (st.key === 'dialogue') body = renderDialogueStage(lesson, num);
+      else if (st.key === 'practice') body = renderPracticeStage(lesson, num);
+
+      return `<section class="stage-panel" id="stage_${st.key}" data-stage="${st.key}">${body}</section>`;
+    }).join('');
+
+    const stagesHost = document.getElementById('lesson_stages_host');
+    if (opts && opts.stagesOnly && renderedLessonNum === num && stagesHost) {
+      stagesHost.innerHTML = buildStagesHtml();
+      syncStageBarDOM(num);
+      updateCourseProgressUI();
+      return;
+    }
+
+    const opener = lessonOpeners[String(num)] || {};
+    const done = isLessonDone(num);
+    const doneStages = new Set(getDoneStages(num));
+
+    const checkIcon = done
+      ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle></svg>`;
+    const prevChev = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>`;
+    const nextChev = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
 
     const heroHtml = `
       <section class="lesson-hero">
         <div class="hero-top-row">
           <div class="hero-badges">
-            <span class="lesson-num-pill">L${String(lesson.number).padStart(2, '0')} / 48</span>
+            <span class="lesson-num-pill">第 <strong>${String(lesson.number).padStart(2, '0')}</strong> 课</span>
             <button type="button" class="done-toggle-pill ${done ? 'is-done' : ''}"
                     onclick="App.toggleLessonDone(${num}, this)">
-              ${done ? '✓ 已学' : '标记已学'}
+              ${checkIcon}
+              <span>${done ? '已学' : '标记已学'}</span>
             </button>
           </div>
           <div class="hero-nav-btns">
-            ${num > 1 ? `<button type="button" class="hero-nav-btn" title="快捷键 [" onclick="App.selectLesson(${num - 1}, { keepStage: true })">‹ 上一课</button>` : ''}
-            ${num < 48 ? `<button type="button" class="hero-nav-btn" title="快捷键 ]" onclick="App.selectLesson(${num + 1}, { keepStage: true })">下一课 ›</button>` : ''}
+            ${num > 1 ? `<button type="button" class="hero-nav-btn" title="快捷键 [" onclick="App.selectLesson(${num - 1}, { keepStage: true })">${prevChev}<span>上一课</span></button>` : ''}
+            ${num > 1 && num < 48 ? `<span class="hero-nav-sep" aria-hidden="true"></span>` : ''}
+            ${num < 48 ? `<button type="button" class="hero-nav-btn" title="快捷键 ]" onclick="App.selectLesson(${num + 1}, { keepStage: true })"><span>下一课</span>${nextChev}</button>` : ''}
           </div>
         </div>
         <h1 class="chapter-title jp-text" lang="ja">${lesson.title_ruby || esc(lesson.title_clean)}</h1>
@@ -851,7 +999,7 @@
 
     const stepperHtml = `
       <div class="stage-bar-wrap">
-        <nav class="stage-nav" aria-label="学习步骤">
+        <nav class="stage-nav has-indicator" aria-label="学习步骤">
           ${STAGES.map(st => {
             const isActive = activeStage === st.key;
             const isVisited = doneStages.has(st.key);
@@ -866,6 +1014,7 @@
               </button>
             `;
           }).join('')}
+          <span class="stage-indicator" id="stage_indicator" aria-hidden="true"></span>
         </nav>
         <button type="button" class="pace-mode-btn" onclick="App.togglePaceMode()"
                 aria-pressed="${paceMode === 'full' ? 'true' : 'false'}"
@@ -875,39 +1024,40 @@
       </div>
     `;
 
-    const stagesHtml = STAGES.map(st => {
-      const visible = paceMode === 'full' || activeStage === st.key;
-      if (!visible) return '';
-      let body = '';
-      if (st.key === 'vocab') body = renderVocabStage(lesson, num);
-      else if (st.key === 'patterns') body = renderPatternsStage(lesson, num);
-      else if (st.key === 'dialogue') body = renderDialogueStage(lesson, num);
-      else if (st.key === 'practice') body = renderPracticeStage(lesson, num);
-
-      return `<section class="stage-panel" id="stage_${st.key}" data-stage="${st.key}">${body}</section>`;
-    }).join('');
-
-    root.innerHTML = heroHtml + stepperHtml + stagesHtml;
+    root.innerHTML = heroHtml + stepperHtml + `<div id="lesson_stages_host">${buildStagesHtml()}</div>`;
+    renderedLessonNum = num;
     document.title = `第 ${num} 课 ${lesson.title_clean} · 新标日日语精学读本`;
     updateCourseProgressUI();
+    requestAnimationFrame(() => syncStageIndicator(true));
   }
 
   function switchStage(stageKey, opts) {
     JapaneseTTS.stop();
+    const prevStage = activeStage;
+    const prevIdx = STAGES.findIndex(s => s.key === prevStage);
+    const nextIdx = STAGES.findIndex(s => s.key === stageKey);
+    const dir = (prevIdx !== -1 && nextIdx !== -1 && nextIdx < prevIdx) ? -1 : 1;
+
     markStageDone(currentLessonNum, activeStage);
     activeStage = stageKey;
     if (!opts || !opts.skipHash) syncLocationHash();
     saveResume({ lesson: currentLessonNum, stage: stageKey, y: 0 });
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
 
     if (paceMode === 'full') {
       const el = document.getElementById(`stage_${stageKey}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (!opts || opts.scrollTop !== false) {
-      const bar = document.querySelector('.stage-bar-wrap');
-      if (bar) {
-        const top = bar.getBoundingClientRect().top + window.scrollY - 72;
-        if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    } else {
+      const panel = document.getElementById(`stage_${stageKey}`);
+      if (panel && window.AppMotion && prevStage !== stageKey) {
+        window.AppMotion.enterDirectional(panel, dir, { distance: 58, scale: 0.984, duration: 680 });
+      }
+      if (!opts || opts.scrollTop !== false) {
+        const bar = document.querySelector('.stage-bar-wrap');
+        if (bar) {
+          const top = bar.getBoundingClientRect().top + window.scrollY - 72;
+          if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
       }
     }
   }
@@ -915,7 +1065,11 @@
   function togglePaceMode() {
     paceMode = paceMode === 'paced' ? 'full' : 'paced';
     localStorage.setItem('xbr_pace_mode', paceMode);
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+    const host = document.getElementById('lesson_stages_host');
+    if (host && window.AppMotion) {
+      window.AppMotion.enterDirectional(host, 1, { axis: 'Y', distance: 26, scale: 0.99, duration: 620 });
+    }
   }
 
   // ---------------- Stage 1: 词汇预热 ----------------
@@ -1041,13 +1195,23 @@
   function toggleVocabUnlearned() {
     JapaneseTTS.stop();
     vocabUnlearnedOnly = !vocabUnlearnedOnly;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+    if (window.AppMotion) {
+      window.AppMotion.staggerVisible(document.querySelectorAll('#vocab_grid .word-card'), {
+        y: 18, step: 18, maxItems: 12, duration: 580, viewportOnly: true
+      });
+    }
   }
 
   function setVocabFilter(posKey) {
     JapaneseTTS.stop();
     vocabFilterPos = posKey;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+    if (window.AppMotion) {
+      window.AppMotion.staggerVisible(document.querySelectorAll('#vocab_grid .word-card'), {
+        y: 20, step: 18, maxItems: 12, duration: 600, viewportOnly: true
+      });
+    }
   }
 
   function toggleVocabBlind() {
@@ -1057,7 +1221,7 @@
       grid.classList.toggle('is-blind', vocabBlindMode);
       grid.querySelectorAll('.word-card.is-peeked').forEach(el => el.classList.remove('is-peeked'));
     }
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
   }
 
   function onWordCardClick(card, event) {
@@ -1086,7 +1250,7 @@
       unlearnedBtn.textContent = `只看未熟 (${total - knownCount})`;
     }
     if (vocabUnlearnedOnly && isKnown) {
-      renderLesson(currentLessonNum, { preserveQuiz: true });
+      renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
     }
     if (knownCount === total && total > 0) {
       showToast('本课单词全部掌握！');
@@ -1604,9 +1768,16 @@
   function toggleGrammarCard(id, forceOpen) {
     const card = document.getElementById('gdc_' + id);
     if (!card) return false;
-    const open = (forceOpen === undefined) ? !card.classList.contains('open') : !!forceOpen;
+    const wasOpen = card.classList.contains('open');
+    const open = (forceOpen === undefined) ? !wasOpen : !!forceOpen;
+    if (open === wasOpen) return open;
     card.classList.toggle('open', open);
     card.querySelector('.gdeep-head')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const body = card.querySelector('.gdeep-body');
+    if (body && window.AppMotion) {
+      if (open) window.AppMotion.expand(body, { useHidden: false, duration: 640, offsetY: -18 });
+      else window.AppMotion.collapse(body, { useHidden: false, duration: 420, offsetY: -12 });
+    }
     return open;
   }
 
@@ -1615,9 +1786,17 @@
     if (!list) return;
     const cards = Array.from(list.querySelectorAll('.gdeep-card'));
     const allOpen = cards.length && cards.every(c => c.classList.contains('open'));
-    cards.forEach(c => {
-      c.classList.toggle('open', !allOpen);
-      c.querySelector('.gdeep-head')?.setAttribute('aria-expanded', !allOpen ? 'true' : 'false');
+    const targetOpen = !allOpen;
+    cards.forEach((c, idx) => {
+      const already = c.classList.contains('open');
+      if (already === targetOpen) return;
+      c.classList.toggle('open', targetOpen);
+      c.querySelector('.gdeep-head')?.setAttribute('aria-expanded', targetOpen ? 'true' : 'false');
+      const body = c.querySelector('.gdeep-body');
+      if (body && window.AppMotion) {
+        if (targetOpen) window.AppMotion.expand(body, { useHidden: false, duration: Math.min(720, 560 + idx * 35), offsetY: -16 });
+        else window.AppMotion.collapse(body, { useHidden: false, duration: 400, offsetY: -10 });
+      }
     });
     if (btn) btn.textContent = allOpen ? '展开全部' : '收起全部';
   }
@@ -1627,6 +1806,11 @@
     if (!el) return;
     const open = el.classList.toggle('open');
     el.querySelector('.gd-q')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const ans = el.querySelector('.gd-a');
+    if (ans && window.AppMotion) {
+      if (open) window.AppMotion.expand(ans, { useHidden: false, duration: 540, offsetY: -12 });
+      else window.AppMotion.collapse(ans, { useHidden: false, duration: 360, offsetY: -8 });
+    }
   }
 
   function gotoGrammar(id) {
@@ -1659,8 +1843,7 @@
   function toggleInlineSlot(slotId, xid, simple, btn) {
     const slot = document.getElementById(slotId);
     if (!slot) return;
-    const willOpen = slot.hidden;
-    slot.hidden = !willOpen;
+    const willOpen = btn ? !btn.classList.contains('is-active') : slot.hidden;
     if (btn) {
       btn.classList.toggle('is-active', willOpen);
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
@@ -1670,6 +1853,12 @@
       if (ex) {
         slot.innerHTML = GrammarDiagram.renderInline(ex, { id: `${slotId}_dg`, simple: !!simple });
       }
+    }
+    if (window.AppMotion) {
+      if (willOpen) window.AppMotion.expand(slot, { duration: 580, offsetY: -14 });
+      else window.AppMotion.collapse(slot, { duration: 400, offsetY: -10 });
+    } else {
+      slot.hidden = !willOpen;
     }
   }
 
@@ -1735,9 +1924,15 @@
   }
 
   function setDialogueTab(tab) {
+    if (dialogueTab === tab) return;
     JapaneseTTS.stop();
+    const dir = tab === 'applied' ? 1 : -1;
     dialogueTab = tab;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+    const body = document.querySelector('#stage_dialogue .dialogue-stage-body');
+    if (body && window.AppMotion) {
+      window.AppMotion.enterDirectional(body, dir, { distance: 46, scale: 0.988, duration: 640 });
+    }
   }
 
   function renderDialogueRow(item, simpleEx, slotId, numKey) {
@@ -2082,10 +2277,37 @@
     `;
   }
 
+  function refreshPracticeBody() {
+    const bodyEl = document.querySelector('#stage_practice .practice-body');
+    if (!bodyEl) {
+      renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+      return document.querySelector('#stage_practice .practice-body');
+    }
+    const dLes = (translationDrills && translationDrills.lessons) ? translationDrills.lessons[String(currentLessonNum)] : null;
+    if (practiceMode === 'particle') bodyEl.innerHTML = renderParticleQuiz();
+    else if (practiceMode === 'order') bodyEl.innerHTML = renderOrderQuiz();
+    else bodyEl.innerHTML = renderFlashcardPractice(currentLessonNum, dLes);
+    return bodyEl;
+  }
+
   function setPracticeMode(mode) {
+    if (practiceMode === mode) return;
     JapaneseTTS.stop();
+    const order = ['particle', 'order', 'flashcard'];
+    const dir = order.indexOf(mode) >= order.indexOf(practiceMode) ? 1 : -1;
     practiceMode = mode;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+
+    const stage = document.getElementById('stage_practice');
+    const subTabs = stage ? Array.from(stage.querySelectorAll('.sub-tab')) : [];
+    if (subTabs.length === 3) {
+      subTabs.forEach((btn, idx) => btn.classList.toggle('is-active', order[idx] === mode));
+      const bodyEl = refreshPracticeBody();
+      if (bodyEl && window.AppMotion) {
+        window.AppMotion.enterDirectional(bodyEl, dir, { distance: 50, scale: 0.986, duration: 640 });
+      }
+    } else {
+      renderLesson(currentLessonNum, { preserveQuiz: true, stagesOnly: true });
+    }
   }
 
   // ---- 模式 1：助词填空 ----
@@ -2177,8 +2399,17 @@
     const q = particleQuizState?.questions[particleQuizState.currentIdx];
     if (!q || q.selected !== null) return;
     q.selected = opt;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
-    if (opt === q.answer) JapaneseTTS.speak(q.fullJp);
+    const isRight = opt === q.answer;
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion && !window.AppMotion.isReduced()) {
+      const slot = bodyEl.querySelector('.blank-slot');
+      const card = bodyEl.querySelector('.quiz-prompt-card');
+      const feedback = bodyEl.querySelector('.quiz-feedback');
+      if (isRight && slot) slot.classList.add('anim-right-settle');
+      if (!isRight && card) card.classList.add('anim-wrong-shake');
+      if (feedback) window.AppMotion.expand(feedback, { useHidden: false, duration: 580, offsetY: -14 });
+    }
+    if (isRight) JapaneseTTS.speak(q.fullJp);
   }
 
   function stepParticleQuiz(delta) {
@@ -2186,13 +2417,22 @@
     const next = particleQuizState.currentIdx + delta;
     if (next >= 0 && next < particleQuizState.questions.length) {
       particleQuizState.currentIdx = next;
-      renderLesson(currentLessonNum, { preserveQuiz: true });
+      const bodyEl = refreshPracticeBody();
+      if (bodyEl && window.AppMotion) {
+        const card = bodyEl.querySelector('.quiz-prompt-card');
+        const opts = bodyEl.querySelector('.quiz-options-grid');
+        if (card) window.AppMotion.enterDirectional(card, delta, { distance: 46, scale: 0.988, duration: 620 });
+        if (opts) window.AppMotion.enterDirectional(opts, delta, { distance: 32, scale: 0.992, duration: 660 });
+      }
     }
   }
 
   function resetParticleQuiz() {
     particleQuizState = buildParticleQuizState(currentLessonNum);
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion) {
+      window.AppMotion.enterDirectional(bodyEl, 1, { axis: 'Y', distance: 24, scale: 0.988, duration: 600 });
+    }
   }
 
   function retryWrongParticleQuiz() {
@@ -2205,7 +2445,10 @@
       }));
     if (!wrong.length) return;
     particleQuizState = { questions: wrong, currentIdx: 0 };
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion) {
+      window.AppMotion.enterDirectional(bodyEl, 1, { axis: 'Y', distance: 24, scale: 0.988, duration: 600 });
+    }
   }
 
   // ---- 模式 2：语序拼句 ----
@@ -2234,6 +2477,7 @@
             ${pickedTokens.length
               ? pickedTokens.map((t, i) => `
                   <button type="button" class="order-tile is-placed jp-text" lang="ja"
+                          data-token-uid="${t.uid}"
                           onclick="App.unpickOrderToken(${i})">${esc(t.label)}</button>
                 `).join('')
               : `<span class="tray-placeholder">…</span>`
@@ -2244,6 +2488,7 @@
         <div class="order-bank">
           ${availableTokens.map(t => `
             <button type="button" class="order-tile jp-text" lang="ja"
+                    data-token-uid="${t.uid}"
                     onclick="App.pickOrderToken(${t.uid})">${esc(t.label)}</button>
           `).join('')}
         </div>
@@ -2284,25 +2529,55 @@
   function pickOrderToken(uid) {
     const q = orderQuizState?.questions[orderQuizState.currentIdx];
     if (!q || q.picked.includes(uid)) return;
+    const prevBody = document.querySelector('#stage_practice .practice-body');
+    const firstMap = (prevBody && window.AppMotion)
+      ? window.AppMotion.flipCapture(prevBody, '.order-tile[data-token-uid]', 'data-token-uid')
+      : null;
     q.picked.push(uid);
     q.checked = null;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const nextBody = refreshPracticeBody();
+    if (nextBody && firstMap && window.AppMotion) {
+      window.AppMotion.flipPlay(nextBody, '.order-tile[data-token-uid]', 'data-token-uid', firstMap, {
+        duration: 680,
+        focusKey: uid
+      });
+    }
   }
 
   function unpickOrderToken(posIdx) {
     const q = orderQuizState?.questions[orderQuizState.currentIdx];
     if (!q) return;
+    const uid = q.picked[posIdx];
+    const prevBody = document.querySelector('#stage_practice .practice-body');
+    const firstMap = (prevBody && window.AppMotion)
+      ? window.AppMotion.flipCapture(prevBody, '.order-tile[data-token-uid]', 'data-token-uid')
+      : null;
     q.picked.splice(posIdx, 1);
     q.checked = null;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const nextBody = refreshPracticeBody();
+    if (nextBody && firstMap && window.AppMotion) {
+      window.AppMotion.flipPlay(nextBody, '.order-tile[data-token-uid]', 'data-token-uid', firstMap, {
+        duration: 680,
+        focusKey: uid
+      });
+    }
   }
 
   function clearOrderTokens() {
     const q = orderQuizState?.questions[orderQuizState.currentIdx];
     if (!q) return;
+    const prevBody = document.querySelector('#stage_practice .practice-body');
+    const firstMap = (prevBody && window.AppMotion)
+      ? window.AppMotion.flipCapture(prevBody, '.order-tile[data-token-uid]', 'data-token-uid')
+      : null;
     q.picked = [];
     q.checked = null;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const nextBody = refreshPracticeBody();
+    if (nextBody && firstMap && window.AppMotion) {
+      window.AppMotion.flipPlay(nextBody, '.order-tile[data-token-uid]', 'data-token-uid', firstMap, {
+        duration: 660
+      });
+    }
   }
 
   function checkOrderQuiz() {
@@ -2310,7 +2585,13 @@
     if (!q) return;
     const built = q.picked.map(uid => q.tokens.find(t => t.uid === uid)?.label || '').join('');
     q.checked = built === q.expected;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion && !window.AppMotion.isReduced()) {
+      const tray = bodyEl.querySelector('.order-answer-tray');
+      const feedback = bodyEl.querySelector('.quiz-feedback');
+      if (tray) tray.classList.add(q.checked ? 'anim-right-settle' : 'anim-wrong-shake');
+      if (feedback) window.AppMotion.expand(feedback, { useHidden: false, duration: 580, offsetY: -14 });
+    }
     if (q.checked) JapaneseTTS.speak(q.fullJp);
   }
 
@@ -2319,13 +2600,22 @@
     const next = orderQuizState.currentIdx + delta;
     if (next >= 0 && next < orderQuizState.questions.length) {
       orderQuizState.currentIdx = next;
-      renderLesson(currentLessonNum, { preserveQuiz: true });
+      const bodyEl = refreshPracticeBody();
+      if (bodyEl && window.AppMotion) {
+        const card = bodyEl.querySelector('.quiz-prompt-card');
+        const bank = bodyEl.querySelector('.order-bank');
+        if (card) window.AppMotion.enterDirectional(card, delta, { distance: 46, scale: 0.988, duration: 620 });
+        if (bank) window.AppMotion.enterDirectional(bank, delta, { distance: 32, scale: 0.992, duration: 660 });
+      }
     }
   }
 
   function resetOrderQuiz() {
     orderQuizState = buildOrderQuizState(currentLessonNum);
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion) {
+      window.AppMotion.enterDirectional(bodyEl, 1, { axis: 'Y', distance: 24, scale: 0.988, duration: 600 });
+    }
   }
 
   // ---- 模式 3：中译日翻卡（聚焦翻卡 + 列表视图切换） ----
@@ -2419,32 +2709,89 @@
     flashcardState.revealed = true;
     const curId = flashcardState.deck[0];
     const item = flashcardState.itemsById[curId];
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion && !window.AppMotion.isReduced()) {
+      const card = bodyEl.querySelector('.flashcard-card');
+      const ans = bodyEl.querySelector('.fc-answer-area');
+      if (card && typeof card.animate === 'function') {
+        card.animate([
+          { transform: 'rotateX(-5deg) translateY(5px)' },
+          { transform: 'rotateX(0deg) translateY(0)' }
+        ], {
+          duration: 640,
+          easing: window.AppMotion.EASE_VISCOUS
+        });
+      }
+      if (ans) {
+        window.AppMotion.expand(ans, { useHidden: false, duration: 600, offsetY: -18 });
+      }
+    }
     if (item && item.jp) JapaneseTTS.speak(item.jp);
   }
 
   function judgeFlashcard(known) {
-    if (!flashcardState || !flashcardState.deck.length) return;
-    const curId = flashcardState.deck.shift();
-    if (known) {
-      flashcardState.mastered.add(curId);
+    if (!flashcardState || !flashcardState.deck.length || isFlashcardAnimating) return;
+
+    const commitAdvance = () => {
+      isFlashcardAnimating = false;
+      const curId = flashcardState.deck.shift();
+      if (known) {
+        flashcardState.mastered.add(curId);
+      } else {
+        // 放到队列后面，过两题再出现
+        const insertAt = Math.min(2, flashcardState.deck.length);
+        flashcardState.deck.splice(insertAt, 0, curId);
+      }
+      flashcardState.revealed = false;
+      const bodyEl = refreshPracticeBody();
+      if (bodyEl && window.AppMotion && !window.AppMotion.isReduced()) {
+        const nextCard = bodyEl.querySelector('.flashcard-card, .quiz-finish-card');
+        if (nextCard && typeof nextCard.animate === 'function') {
+          nextCard.animate([
+            { opacity: 0, transform: 'translateY(30px) scale(0.945) rotateX(4deg)' },
+            { opacity: 1, transform: 'translateY(0) scale(1) rotateX(0deg)' }
+          ], {
+            duration: 680,
+            easing: window.AppMotion.EASE_VISCOUS
+          });
+        }
+      }
+    };
+
+    const curCard = document.querySelector('#stage_practice .flashcard-card');
+    if (curCard && window.AppMotion && !window.AppMotion.isReduced() && typeof curCard.animate === 'function') {
+      isFlashcardAnimating = true;
+      const exitX = known ? 86 : -86;
+      const exitRot = known ? 2.6 : -2.6;
+      const anim = curCard.animate([
+        { opacity: 1, transform: 'translateX(0) rotate(0deg) scale(1)' },
+        { opacity: 0, transform: `translateX(${exitX}px) rotate(${exitRot}deg) scale(0.945)` }
+      ], {
+        duration: 280,
+        easing: window.AppMotion.EASE_CLOSE,
+        fill: 'forwards'
+      });
+      anim.onfinish = commitAdvance;
+      anim.oncancel = commitAdvance;
     } else {
-      // 放到队列后面，过两题再出现
-      const insertAt = Math.min(2, flashcardState.deck.length);
-      flashcardState.deck.splice(insertAt, 0, curId);
+      commitAdvance();
     }
-    flashcardState.revealed = false;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
   }
 
   function resetFlashcards() {
     flashcardState = buildFlashcardState(currentLessonNum);
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion) {
+      window.AppMotion.enterDirectional(bodyEl, 1, { axis: 'Y', distance: 26, scale: 0.986, duration: 640 });
+    }
   }
 
   function toggleFlashcardListView() {
     flashcardListView = !flashcardListView;
-    renderLesson(currentLessonNum, { preserveQuiz: true });
+    const bodyEl = refreshPracticeBody();
+    if (bodyEl && window.AppMotion) {
+      window.AppMotion.enterDirectional(bodyEl, flashcardListView ? 1 : -1, { distance: 42, scale: 0.988, duration: 620 });
+    }
   }
 
   function renderDrillList(les, lessonNum) {
@@ -2487,9 +2834,15 @@
     const card = document.getElementById(cardId);
     const ans = card?.querySelector('.tdrill-answer');
     if (!ans) return;
-    const willOpen = ans.hidden;
-    ans.hidden = !willOpen;
+    const willOpen = !card.classList.contains('is-open');
+    card.classList.toggle('is-open', willOpen);
     if (btn) btn.textContent = willOpen ? '收起' : '看答案';
+    if (window.AppMotion) {
+      if (willOpen) window.AppMotion.expand(ans, { duration: 560, offsetY: -14 });
+      else window.AppMotion.collapse(ans, { duration: 380, offsetY: -10 });
+    } else {
+      ans.hidden = !willOpen;
+    }
   }
 
   // ---------------- 完成与课间切换 ----------------

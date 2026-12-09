@@ -483,16 +483,40 @@ const GrammarDiagram = (function () {
     const inspector = document.getElementById(`${containerId}_inspector`);
     if (!container || !inspector) return;
 
+    const prevActiveBtn = container.querySelector('.u-chunk.is-active');
     const alreadyActive = btn && btn.classList.contains('is-active');
+    const wasOpen = !inspector.hidden && inspector.dataset.open === '1';
+
+    let dir = 1;
+    if (prevActiveBtn && btn && prevActiveBtn !== btn) {
+      const allBtns = Array.from(container.querySelectorAll('button.u-chunk'));
+      const prevIdx = allBtns.indexOf(prevActiveBtn);
+      const nextIdx = allBtns.indexOf(btn);
+      if (prevIdx !== -1 && nextIdx !== -1) dir = nextIdx >= prevIdx ? 1 : -1;
+    }
+
     container.querySelectorAll('.u-chunk.is-active').forEach(el => {
       el.classList.remove('is-active');
       el.setAttribute('aria-expanded', 'false');
     });
 
     if (alreadyActive) {
-      inspector.hidden = true;
-      inspector.innerHTML = '';
-      inspector.className = 'chunk-inspector';
+      inspector.dataset.open = '0';
+      if (window.AppMotion) {
+        window.AppMotion.collapse(inspector, {
+          duration: 480,
+          onDone: () => {
+            if (inspector.dataset.open === '0') {
+              inspector.innerHTML = '';
+              inspector.className = 'chunk-inspector';
+            }
+          }
+        });
+      } else {
+        inspector.hidden = true;
+        inspector.innerHTML = '';
+        inspector.className = 'chunk-inspector';
+      }
       return;
     }
 
@@ -525,8 +549,8 @@ const GrammarDiagram = (function () {
     }
 
     const chunkSpeech = String(chunk.text || '') + String(chunk.particle || '');
-    inspector.className = `chunk-inspector role-${effectiveRole}`;
-    inspector.innerHTML = `
+    const nextClass = `chunk-inspector role-${effectiveRole}`;
+    const nextHtml = `
       <div class="inspector-head">
         <span class="inspector-word" lang="ja">${buildChunkJpHtml(chunk, true)}${chunk.particle ? `<span class="inspector-join">+</span><span class="p-box role-${effectiveRole}">${esc(chunk.particle)}</span>` : ''}</span>
         ${chunkSpeech ? `<button type="button" class="icon-btn inspector-speak-btn" title="朗读词块" aria-label="朗读词块" onclick="JapaneseTTS.speak('${esc(chunkSpeech)}', this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>` : ''}
@@ -535,7 +559,22 @@ const GrammarDiagram = (function () {
       </div>
       ${particleHtml}
     `;
-    inspector.hidden = false;
+
+    inspector.dataset.open = '1';
+    if (wasOpen && window.AppMotion) {
+      window.AppMotion.morphHeight(inspector, () => {
+        inspector.className = nextClass;
+        inspector.innerHTML = nextHtml;
+      }, { duration: 560, dir, slideX: 22 });
+    } else {
+      inspector.className = nextClass;
+      inspector.innerHTML = nextHtml;
+      if (window.AppMotion) {
+        window.AppMotion.expand(inspector, { duration: 560, offsetY: -14 });
+      } else {
+        inspector.hidden = false;
+      }
+    }
   }
 
   function toggleFull(btn) {
@@ -543,20 +582,30 @@ const GrammarDiagram = (function () {
     const parent = btn.parentElement;
     const detail = parent ? parent.querySelector('.detail-full-text') : null;
     if (!detail) return;
-    const willOpen = detail.hidden;
-    detail.hidden = !willOpen;
+    const willOpen = !btn.classList.contains('is-open');
     btn.classList.toggle('is-open', willOpen);
     btn.textContent = willOpen ? '收起' : (btn.dataset.label || '详注');
+    if (window.AppMotion) {
+      if (willOpen) window.AppMotion.expand(detail, { duration: 540, offsetY: -10 });
+      else window.AppMotion.collapse(detail, { duration: 480 });
+    } else {
+      detail.hidden = !willOpen;
+    }
   }
 
   function togglePanel(containerId, panelKey, btn) {
     const panel = document.getElementById(`${containerId}_panel_${panelKey}`);
     if (!panel) return;
-    const willOpen = panel.hidden;
-    panel.hidden = !willOpen;
+    const willOpen = btn ? !btn.classList.contains('is-open') : panel.hidden;
     if (btn) {
       btn.classList.toggle('is-open', willOpen);
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+    if (window.AppMotion) {
+      if (willOpen) window.AppMotion.expand(panel, { duration: 560, offsetY: -12 });
+      else window.AppMotion.collapse(panel, { duration: 500 });
+    } else {
+      panel.hidden = !willOpen;
     }
   }
 

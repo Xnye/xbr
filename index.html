@@ -15,14 +15,14 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="css/main.css?v=20261209e">
+  <link rel="stylesheet" href="css/main.css?v=20261209j">
 </head>
 <body class="theme-paper">
 
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-area" role="button" tabindex="0" data-kbd-click aria-label="打开课文目录" onclick="App.openDrawer()" title="切换课文">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true">日</span>
         <span class="brand-title">新标日</span>
         <span class="brand-lesson-pill" id="header_lesson_pill">L01</span>
       </div>
@@ -34,31 +34,43 @@
           <span id="course_progress_text">已学 0/48</span>
         </button>
 
-        <button class="nav-btn quick-toggle-btn active" id="quick_furi_btn" type="button"
-                title="快捷键 F：假名注音">假名</button>
-        <button class="nav-btn quick-toggle-btn active" id="quick_trans_btn" type="button"
-                title="快捷键 T：中文译文">译文</button>
+        <div class="quick-toggle-group" role="group" aria-label="快捷显示开关">
+          <button class="quick-toggle-btn active" id="quick_furi_btn" type="button"
+                  title="快捷键 F：假名注音">假名</button>
+          <button class="quick-toggle-btn active" id="quick_trans_btn" type="button"
+                  title="快捷键 T：中文译文">译文</button>
+        </div>
 
-        <div class="speed-wrap nav-btn" title="朗读语速">
-          <svg class="speed-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <polyline points="12 7 12 12 15 14"></polyline>
-          </svg>
-          <select class="speed-select" id="speed_select" aria-label="朗读语速"></select>
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="speed-wrap">
+          <button class="nav-btn speed-btn" id="speed_btn" type="button"
+                  aria-haspopup="listbox" aria-expanded="false" aria-controls="speed_menu" title="朗读语速">
+            <svg class="speed-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+            <span class="speed-value" id="speed_value">1.0x</span>
+            <svg class="speed-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="speed-menu" id="speed_menu" role="listbox" aria-label="朗读语速" aria-hidden="true"></div>
         </div>
 
         <div class="settings-wrap">
           <button class="nav-btn" id="settings_btn" type="button"
                   aria-expanded="false" aria-controls="settings_panel" title="显示和朗读设置">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
             <span>设置</span>
           </button>
 
-          <div class="settings-panel" id="settings_panel" hidden>
+          <div class="settings-panel" id="settings_panel" aria-hidden="true">
             <div class="settings-group">
               <span class="settings-label">显示选项</span>
               <div class="settings-grid">
@@ -98,7 +110,7 @@
 
         <button class="nav-btn primary-nav-btn" id="open_drawer_btn" title="打开课文目录"
                 aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer_panel">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -136,9 +148,10 @@
     </div>
   </div>
 
+  <script src="js/motion.js?v=20261209i"></script>
   <script src="js/romaji.js?v=20261208a"></script>
   <script src="js/tts.js?v=20261208a"></script>
-  <script src="js/diagram.js?v=20261209e"></script>
-  <script src="js/app.js?v=20261209e"></script>
+  <script src="js/diagram.js?v=20261209i"></script>
+  <script src="js/app.js?v=20261209i"></script>
 </body>
 </html>
