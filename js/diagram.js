@@ -1,12 +1,5 @@
 /**
- * diagram.js — 轻量嵌套细线词块拆解引擎
- *
- * 设计原则：
- * 1. 用「多层错位细底线 + 细框助词」表达句子嵌套，而不是用圆角盒子套盒子：
- *    - 内层细线：贴在词块或修饰短语（如 駅[の]）正下方
- *    - 外层细线：在从句（如 今日[は] 雨だ[から]）或完整短语（如 駅[の]外[に]）下方托起一条连贯细线
- * 2. 4 类克制语义角色：topic（话题/主语）、target（对象/时空）、link（连接/修饰）、pred（谓语/语气）。
- * 3. 点击任意词块，在句下用「左细竖线」展开白话解释，不占用左右边距。
+ * diagram.js — 轻量嵌套细线 + 符号化速记词块拆解引擎
  */
 
 const GrammarDiagram = (function () {
@@ -34,6 +27,36 @@ const GrammarDiagram = (function () {
     slate: 'pred'
   };
 
+  /** 全站 26 个助词的符号化记忆锚点：符号 + 2~4字标签 + 一句话口诀 */
+  const PARTICLE_SYMBOLS = {
+    'は':   { sym: '◎', label: '话题',     gloss: '至于… · 读 wa' },
+    'が':   { sym: '▸', label: '主语',     gloss: '谁 / 什么' },
+    'を':   { sym: '→', label: '对象',     gloss: '动作作用目标' },
+    'に':   { sym: '◉', label: '落点',     gloss: '时间点 / 地点 / 对象' },
+    'で':   { sym: '◇', label: '场所/手段', gloss: '在哪做 / 用什么' },
+    'へ':   { sym: '↗', label: '方向',     gloss: '朝向… · 读 e' },
+    'の':   { sym: '─', label: '修饰',     gloss: '…的…（名词连接）' },
+    'も':   { sym: '＋', label: '也',       gloss: '同类追加' },
+    'と':   { sym: '＆', label: '和/同伴',  gloss: '完全列举 / 一起' },
+    'から': { sym: '⊢', label: '起点/原因', gloss: '从… / 因为…' },
+    'まで': { sym: '⊣', label: '终点',     gloss: '直到…' },
+    'までに': { sym: '⊣', label: '期限',   gloss: '在…之前' },
+    'か':   { sym: '?', label: '疑问/选择', gloss: '…吗 / A 或 B' },
+    'では': { sym: '≠', label: '否定',     gloss: '不是…（书面）' },
+    'じゃ': { sym: '≠', label: '否定',     gloss: '不是…（口语）' },
+    'な':   { sym: '─', label: '连体',     gloss: 'な形容词 + 名词' },
+    'や':   { sym: '…', label: '列举',     gloss: '…和…等' },
+    'でも': { sym: '≈', label: '示例/即使', gloss: '…什么的 / 即使' },
+    'より': { sym: '＞', label: '基准',    gloss: '比…' },
+    'ほど': { sym: '≤', label: '程度',     gloss: '不如…（多配否定）' },
+    'とか': { sym: '…', label: '口语列举', gloss: '…啦…啦' },
+    'ながら': { sym: '∥', label: '同时',   gloss: '一边…一边…' },
+    'ので': { sym: '∵', label: '原因',     gloss: '客观因为…' },
+    'だけ': { sym: '⌈', label: '仅限',     gloss: '只…（客观数量）' },
+    'しか': { sym: '⌈≠', label: '只有',    gloss: '只…（必配否定）' },
+    'ばかり': { sym: '↻', label: '反复/刚', gloss: '光是 / 刚做完' }
+  };
+
   const SUBORDINATE_PARTICLES = new Set(['から', 'ので', 'のに', 'けど', 'けれど', 'ながら']);
   const SUBORDINATE_ENDINGS = ['たら', 'ても', 'でも', '前に', '後で', '時'];
 
@@ -49,26 +72,78 @@ const GrammarDiagram = (function () {
     return roleForColor(c);
   }
 
+  function particleSymbol(p) {
+    return PARTICLE_SYMBOLS[p] || null;
+  }
+
+  function particleBrief(p) {
+    const info = PARTICLE_SYMBOLS[p];
+    if (!info) return p ? `「${p}」` : '';
+    return `${info.sym} ${info.label} · ${info.gloss}`;
+  }
+
+  /** 把长句精炼成 1 句核心摘要，保留完整原文用于按需展开。 */
+  function briefText(str, minLen = 18, maxLen = 48) {
+    const raw = String(str || '').trim()
+      .replace(/^【[^】]+】\s*/, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1');
+    if (!raw) return { short: '', truncated: false, full: '' };
+    if (raw.length <= maxLen) return { short: raw, truncated: false, full: raw };
+
+    const parts = raw.split(/(?<=[。！？])/).map(s => s.trim()).filter(Boolean);
+    let out = '';
+    for (const part of parts) {
+      if (!out) {
+        out = part;
+      } else if (out.length < minLen || (out.length + part.length <= maxLen)) {
+        out += part;
+      } else {
+        break;
+      }
+      if (out.length >= minLen && out.length >= maxLen) break;
+    }
+
+    if (out.length > maxLen + 14) {
+      const cutSeps = ['——', '；', '：', '，'];
+      for (const sep of cutSeps) {
+        const idx = out.indexOf(sep);
+        if (idx >= minLen && idx <= maxLen + 4) {
+          out = out.slice(0, idx) + (sep === '，' ? '…' : '');
+          break;
+        }
+      }
+      if (out.length > maxLen + 14) {
+        out = out.slice(0, maxLen).replace(/[，、；：]+$/, '') + '…';
+      }
+    }
+
+    return {
+      short: out,
+      truncated: out !== raw && out.length < raw.length,
+      full: raw
+    };
+  }
+
   /** 把学术化词性标签转成学习者一眼能懂的白话标签。 */
   function humanizePos(sub) {
     const s = String(sub || '').trim();
     if (!s) return '';
     const exact = {
-      '断定助动词': '礼貌断定',
-      '存在・无意志・否定': '否定（不存在）',
-      '动词・礼貌体': '礼貌体结尾',
-      '疑问终助词': '疑问语气',
-      '终助词': '句尾语气',
-      '补助动词・命令形': '礼貌请求',
-      '补助动词：て いる＝动作正在进行': '正在进行 / 状态',
-      '补助动词：て いる＝结果状态': '结果状态'
+      '断定助动词': '断定',
+      '存在・无意志・否定': '否定',
+      '动词・礼貌体': '礼貌体',
+      '疑问终助词': '疑问',
+      '终助词': '语气',
+      '补助动词・命令形': '请求',
+      '补助动词：て いる＝动作正在进行': '正在进行',
+      '补助动词：て いる＝结果状态': '状态'
     };
     if (exact[s]) return exact[s];
-    if (s.includes('て形词干')) return '动词て形';
-    if (s.includes('て形（浊音便）')) return '动词て形';
-    if (s.includes('ます形')) return '动词ます形';
-    if (s.includes('补助动词：て いる')) return '正在进行 / 状态';
-    if (s.includes('推量（でしょう）')) return '推测（…吧）';
+    if (s.includes('て形词干')) return 'て形';
+    if (s.includes('て形（浊音便）')) return 'て形';
+    if (s.includes('ます形')) return 'ます形';
+    if (s.includes('补助动词：て いる')) return '正在进行/状态';
+    if (s.includes('推量（でしょう）')) return '推测';
     if (s.startsWith('固定搭配（') && s.endsWith('）')) {
       return s.slice(5, -1);
     }
@@ -96,12 +171,54 @@ const GrammarDiagram = (function () {
 
   function renderLegendChips() {
     return `
-      <div class="role-legend" aria-label="句子成分色标说明">
-        <span class="role-legend-item"><i class="role-dot role-topic"></i>话题/主语</span>
-        <span class="role-legend-item"><i class="role-dot role-target"></i>对象/时空</span>
-        <span class="role-legend-item"><i class="role-dot role-link"></i>连接/修饰</span>
-        <span class="role-legend-item"><i class="role-dot role-pred"></i>谓语/语气</span>
-        <span class="role-legend-tip">双层底线 = 嵌套结构 · 点词看详解</span>
+      <div class="role-legend" aria-label="句子成分符号说明">
+        <span class="role-legend-item"><i class="role-dot role-topic"></i>◎ 话题</span>
+        <span class="role-legend-item"><i class="role-dot role-target"></i>→ 对象</span>
+        <span class="role-legend-item"><i class="role-dot role-link"></i>─ 连接</span>
+        <span class="role-legend-item"><i class="role-dot role-pred"></i>✓ 谓语</span>
+        <span class="role-legend-tip">双底线=嵌套 · 点词看符号</span>
+      </div>
+    `;
+  }
+
+  /**
+   * 提炼本课实际出现的助词符号速记条（从本课完整例句提取去重）。
+   */
+  function renderLessonSymbols(lessonNum) {
+    const list = (window.exemplarsData || []).filter(e => !e.simple && e.lesson === lessonNum);
+    if (!list.length) return '';
+    const seen = new Map(); // particle -> role
+    for (const ex of list) {
+      for (const ch of (ex.chunks || [])) {
+        if (ch.particle && PARTICLE_SYMBOLS[ch.particle] && !seen.has(ch.particle)) {
+          const r = ch.particle_color && ch.particle_color !== 'none'
+            ? roleForColor(ch.particle_color)
+            : roleForChunk(ch);
+          seen.set(ch.particle, r);
+        }
+        for (const u of (ch.jp_units || [])) {
+          if (u.type === 'box' && u.particle && PARTICLE_SYMBOLS[u.particle] && !seen.has(u.particle)) {
+            seen.set(u.particle, roleForColor(u.color));
+          }
+        }
+      }
+    }
+    if (!seen.size) return '';
+    const items = [...seen.entries()].slice(0, 8).map(([p, role]) => {
+      const info = PARTICLE_SYMBOLS[p];
+      return `
+        <span class="sym-item">
+          <span class="p-box role-${role}">${esc(p)}</span>
+          <span class="p-sym">${esc(info.sym)}</span>
+          <strong class="sym-label">${esc(info.label)}</strong>
+          <span class="sym-gloss">${esc(info.gloss)}</span>
+        </span>
+      `;
+    }).join('');
+    return `
+      <div class="lesson-sym-strip" aria-label="本课助词符号速记">
+        <div class="sym-strip-head">本课符号速记</div>
+        <div class="sym-strip-grid">${items}</div>
       </div>
     `;
   }
@@ -114,11 +231,6 @@ const GrammarDiagram = (function () {
     return u.kana ? `<ruby>${esc(u.kanji)}<rt>${esc(u.kana)}</rt></ruby>` : esc(u.kanji);
   }
 
-  /**
-   * 构造词块内部的日文 HTML。
-   * 当 jp_units 内部含连接助词框（如 駅[の]外）时，把前面修饰语+连接框包进
-   * .u-inner-mod，在内层先画一道短细线，与外层整块的底线形成两层嵌套。
-   */
   function buildChunkJpHtml(chunk, plainInspectorMode) {
     if (chunk.jp_units && chunk.jp_units.length) {
       let lastBoxIdx = -1;
@@ -196,10 +308,6 @@ const GrammarDiagram = (function () {
     return SUBORDINATE_ENDINGS.some(end => full.endsWith(end));
   }
 
-  /**
-   * 识别从句边界，把同一个从句里的 2 个以上词块包进 .u-clause-group，
-   * 在内层词块细线下方再托起一道连贯细线（实现两层嵌套）。
-   */
   function groupClauses(chunks) {
     const groups = [];
     let buf = [];
@@ -241,6 +349,7 @@ const GrammarDiagram = (function () {
     const hasZero = !!(data.zero_subject && (data.zero_subject.short_hint || data.zero_subject.tooltip));
     const hasLiteral = !isSimple && Array.isArray(data.literal_structure) && data.literal_structure.length > 0;
     const hasNote = !isSimple && !!data.cognitive_note;
+    const noteSummary = hasNote ? briefText(data.cognitive_note, 20, 54) : null;
 
     const groups = groupClauses(data.chunks);
     const flowHtml = groups.map(g => {
@@ -262,36 +371,40 @@ const GrammarDiagram = (function () {
             ${hasZero ? `
               <button type="button" class="diagram-pill-btn" aria-expanded="false"
                       onclick="GrammarDiagram.togglePanel('${esc(containerId)}', 'zero', this)">
-                主语省略
+                Ø 省主语
               </button>
             ` : ''}
             ${hasLiteral ? `
               <button type="button" class="diagram-pill-btn" aria-expanded="false"
                       onclick="GrammarDiagram.togglePanel('${esc(containerId)}', 'literal', this)">
-                按日语语序
+                语序
               </button>
             ` : ''}
             ${hasNote ? `
               <button type="button" class="diagram-pill-btn" aria-expanded="false"
                       onclick="GrammarDiagram.togglePanel('${esc(containerId)}', 'note', this)">
-                一句话解析
+                要点
               </button>
             ` : ''}
           </div>
           ${hasZero ? `
             <div class="diagram-subpanel is-zero" id="${esc(containerId)}_panel_zero" hidden>
-              ${esc(data.zero_subject.short_hint || '句中省略了主语，需结合上下文或对话场景补全。')}
+              ${esc(data.zero_subject.short_hint || '句中省略了主语，需结合上下文补全。')}
             </div>
           ` : ''}
           ${hasLiteral ? `
             <div class="diagram-subpanel is-literal" id="${esc(containerId)}_panel_literal" hidden>
-              <span class="subpanel-tag">语序直译</span>
+              <span class="subpanel-tag">语序</span>
               <span class="literal-inline-flow">${renderLiteralTokens(data.literal_structure)}</span>
             </div>
           ` : ''}
           ${hasNote ? `
             <div class="diagram-subpanel is-note" id="${esc(containerId)}_panel_note" hidden>
-              ${formatInlineNote(data.cognitive_note)}
+              <span class="brief-copy">${esc(noteSummary.short)}</span>
+              ${noteSummary.truncated ? `
+                <button type="button" class="inline-more-btn" data-label="全文" onclick="GrammarDiagram.toggleFull(this)">全文</button>
+                <div class="detail-full-text" hidden>${formatInlineNote(data.cognitive_note)}</div>
+              ` : ''}
             </div>
           ` : ''}
         ` : ''}
@@ -301,6 +414,27 @@ const GrammarDiagram = (function () {
 
   function findExemplar(diagramId) {
     return (window.exemplarsData || []).find(d => d.id === diagramId) || null;
+  }
+
+  function renderParticleRow(particle, pRole, fallbackName, rawDesc) {
+    const symInfo = PARTICLE_SYMBOLS[particle];
+    const cleanDesc = String(rawDesc || '').replace(/^【[^】]+】\s*/, '').trim();
+    const symHtml = symInfo
+      ? `<span class="p-sym">${esc(symInfo.sym)}</span>
+         <strong class="inspector-p-name">${esc(symInfo.label)}</strong>
+         <span class="inspector-p-gloss">${esc(symInfo.gloss)}</span>`
+      : `<strong class="inspector-p-name">${esc(fallbackName)}</strong>`;
+    const needMore = cleanDesc && (!symInfo || cleanDesc.length > 22);
+    return `
+      <div class="inspector-particle">
+        <span class="p-box role-${pRole}">${esc(particle)}</span>
+        ${symHtml}
+        ${needMore ? `
+          <button type="button" class="inline-more-btn" data-label="详注" onclick="GrammarDiagram.toggleFull(this)">详注</button>
+          <div class="detail-full-text" hidden>${esc(cleanDesc)}</div>
+        ` : ''}
+      </div>
+    `;
   }
 
   function inspectChunk(containerId, chunkId, btn) {
@@ -342,26 +476,11 @@ const GrammarDiagram = (function () {
       const pRole = chunk.particle_color && chunk.particle_color !== 'none'
         ? roleForColor(chunk.particle_color)
         : effectiveRole;
-      const pDesc = String(chunk.particle_desc || '').replace(/^【[^】]+】\s*/, '');
-      particleHtml = `
-        <div class="inspector-particle">
-          <span class="p-box role-${pRole}">${esc(chunk.particle)}</span>
-          <span class="inspector-p-name">${esc(chunk.particle_name || roleInfo.label)}</span>
-          ${pDesc ? `<span class="inspector-p-desc">${esc(pDesc)}</span>` : ''}
-        </div>
-      `;
+      particleHtml = renderParticleRow(chunk.particle, pRole, chunk.particle_name || roleInfo.label, chunk.particle_desc);
     } else if (innerBoxes.length) {
-      particleHtml = innerBoxes.map(u => {
-        const pRole = roleForColor(u.color);
-        const pDesc = String(u.desc || '').replace(/^【[^】]+】\s*/, '');
-        return `
-          <div class="inspector-particle">
-            <span class="p-box role-${pRole}">${esc(u.particle)}</span>
-            <span class="inspector-p-name">${esc(u.name || '连体修饰')}</span>
-            ${pDesc ? `<span class="inspector-p-desc">${esc(pDesc)}</span>` : ''}
-          </div>
-        `;
-      }).join('');
+      particleHtml = innerBoxes.map(u =>
+        renderParticleRow(u.particle, roleForColor(u.color), u.name || '修饰', u.desc)
+      ).join('');
     }
 
     inspector.className = `chunk-inspector role-${effectiveRole}`;
@@ -370,11 +489,21 @@ const GrammarDiagram = (function () {
         <span class="inspector-word" lang="ja">${buildChunkJpHtml(chunk, true)}${chunk.particle ? `<span class="inspector-join">+</span><span class="p-box role-${effectiveRole}">${esc(chunk.particle)}</span>` : ''}</span>
         ${chunk.gloss_main ? `<span class="inspector-gloss">${esc(chunk.gloss_main)}</span>` : ''}
         ${posLabel ? `<span class="inspector-pos">${esc(posLabel)}</span>` : ''}
-        ${effectiveRole !== 'none' ? `<span class="inspector-role-tag role-${effectiveRole}">${esc(roleInfo.short)}</span>` : ''}
       </div>
       ${particleHtml}
     `;
     inspector.hidden = false;
+  }
+
+  function toggleFull(btn) {
+    if (!btn) return;
+    const parent = btn.parentElement;
+    const detail = parent ? parent.querySelector('.detail-full-text') : null;
+    if (!detail) return;
+    const willOpen = detail.hidden;
+    detail.hidden = !willOpen;
+    btn.classList.toggle('is-open', willOpen);
+    btn.textContent = willOpen ? '收起' : (btn.dataset.label || '详注');
   }
 
   function togglePanel(containerId, panelKey, btn) {
@@ -399,8 +528,13 @@ const GrammarDiagram = (function () {
     render,
     renderInline,
     renderLegendChips,
+    renderLessonSymbols,
     inspectChunk,
     togglePanel,
+    toggleFull,
+    particleSymbol,
+    particleBrief,
+    briefText,
     roleForColor,
     roleForChunk,
     humanizePos,

@@ -867,10 +867,7 @@
     return `
       <div class="stage-card">
         <div class="stage-head">
-          <div>
-            <h2 class="stage-title">核心词汇预热</h2>
-            <p class="stage-subtitle">先混个眼熟、听清读音，再看课文会轻松很多</p>
-          </div>
+          <h2 class="stage-title">核心词汇</h2>
           <div class="vocab-mastery-pill">
             已认识 <strong>${knownCount}</strong> / ${words.length} 词
           </div>
@@ -933,7 +930,7 @@
 
         <div class="stage-footer-cta">
           <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('vocab', 'patterns')">
-            词汇过了一遍，进入「句型精讲」 →
+            下一步：句型精讲 →
           </button>
         </div>
       </div>
@@ -1054,13 +1051,10 @@
     return `
       <div class="stage-card">
         <div class="stage-head">
-          <div>
-            <h2 class="stage-title">核心句型例句</h2>
-            <p class="stage-subtitle">这 4 句话浓缩了本课的全部骨架；点击彩色词块可查看语法作用</p>
-          </div>
+          <h2 class="stage-title">核心例句</h2>
           <div class="toolbar-actions">
             <button type="button" class="action-chip" onclick="App.startBasicSelfTest()">
-              🙈 遮住中文自测
+              🙈 遮住中文
             </button>
             <button type="button" class="action-chip is-primary" id="basic_play_all_btn"
                     onclick="App.playBasicSequence()">
@@ -1069,6 +1063,7 @@
           </div>
         </div>
 
+        ${STATE.xray ? GrammarDiagram.renderLessonSymbols(num) : ''}
         ${STATE.xray ? GrammarDiagram.renderLegendChips() : ''}
 
         <div class="sentences-list" id="basic_sentences_list">
@@ -1080,7 +1075,7 @@
 
       <div class="stage-footer-cta">
         <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('patterns', 'dialogue')">
-          句型理顺了，去听「场景对话」 →
+          下一步：场景对话 →
         </button>
       </div>
     `;
@@ -1170,10 +1165,7 @@
     return `
       <div class="stage-card grammar-section-card">
         <div class="stage-head">
-          <div>
-            <h2 class="stage-title">本课核心语法</h2>
-            <p class="stage-subtitle">先看「一句话本质 + 公式 + 例句」，想深挖再展开底层逻辑</p>
-          </div>
+          <h2 class="stage-title">本课语法</h2>
           <button type="button" class="action-chip" onclick="App.toggleAllGrammarCards(${num}, this)">
             展开全部
           </button>
@@ -1197,7 +1189,9 @@
     const cardId = `gdc_${e.id}`;
     const tpl = e.formula && e.formula.template ? esc(e.formula.template) : '';
     const examples = (e.examples || []).slice(0, 3);
+    const essSummary = GrammarDiagram.briefText(e.essence, 18, 44);
     const hasDeepLayer = !!(
+      essSummary.truncated ||
       (e.formula && e.formula.slots && e.formula.slots.length) ||
       (e.why && e.why.length) ||
       (e.key_points && e.key_points.length) ||
@@ -1216,7 +1210,7 @@
               <h3 class="gdeep-pattern jp-text" lang="ja">${esc(e.pattern)}</h3>
               ${tpl ? `<code class="gdeep-tpl-chip jp-text" lang="ja">${tpl}</code>` : ''}
             </div>
-            <p class="gdeep-essence">${md(e.essence)}</p>
+            <p class="gdeep-essence">${esc(essSummary.short)}</p>
           </div>
           <span class="gdeep-chevron" aria-hidden="true">${chevDown()}</span>
         </div>
@@ -1230,8 +1224,9 @@
 
           ${hasDeepLayer ? `
             <details class="gd-deep-drawer">
-              <summary class="gd-deep-summary">想深挖？展开底层原理与完整讲义</summary>
+              <summary class="gd-deep-summary">原理与详注</summary>
               <div class="gd-deep-content">
+                ${essSummary.truncated ? `<p class="gd-prose"><strong>核心：</strong>${md(e.essence)}</p>` : ''}
                 ${e.formula && e.formula.slots && e.formula.slots.length ? renderFormulaSlots(e.formula) : ''}
                 ${e.why && e.why.length ? `
                   <div class="gd-sec">
@@ -1280,7 +1275,6 @@
                   ${x.src ? `<span class="gd-ex-src">${esc(x.src)}</span>` : ''}
                 </div>
                 ${x.romaji ? `<div class="gd-ex-rm">${esc(x.romaji)}</div>` : ''}
-                ${x.note ? `<div class="gd-ex-note">${md(x.note)}</div>` : ''}
                 ${hasXray ? `<div class="inline-xray-slot" id="${slotId}" hidden></div>` : ''}
               </div>
             `;
@@ -1335,17 +1329,28 @@
   function renderPitfalls(pitfalls) {
     return `
       <div class="gd-sec">
-        <div class="gd-sec-title">避坑指南</div>
+        <div class="gd-sec-title">避坑</div>
         <div class="gd-pitfalls-grid">
-          ${pitfalls.map(p => `
-            <div class="gd-pitfall">
-              <div class="gd-pit-compare">
-                <span class="gd-wrong jp-text" lang="ja">✗ ${esc(p.wrong)}</span>
-                <span class="gd-right jp-text" lang="ja">✓ ${esc(p.right)}</span>
+          ${pitfalls.map(p => {
+            const whyBrief = p.why ? GrammarDiagram.briefText(p.why, 12, 36) : null;
+            return `
+              <div class="gd-pitfall">
+                <div class="gd-pit-compare">
+                  <span class="gd-wrong jp-text" lang="ja">✗ ${esc(p.wrong)}</span>
+                  <span class="gd-right jp-text" lang="ja">✓ ${esc(p.right)}</span>
+                </div>
+                ${whyBrief ? `
+                  <div class="gd-pit-why">
+                    <span>${esc(whyBrief.short)}</span>
+                    ${whyBrief.truncated ? `
+                      <button type="button" class="inline-more-btn" data-label="详注" onclick="GrammarDiagram.toggleFull(this)">详注</button>
+                      <div class="detail-full-text" hidden>${md(p.why)}</div>
+                    ` : ''}
+                  </div>
+                ` : ''}
               </div>
-              ${p.why ? `<div class="gd-pit-why">${md(p.why)}</div>` : ''}
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </div>
     `;
@@ -1509,16 +1514,13 @@
     return `
       <div class="stage-card">
         <div class="stage-head">
-          <div>
-            <h2 class="stage-title">真实场景对话</h2>
-            <p class="stage-subtitle">点击句子即可听发音；点右上角「连播本段」整段跟读</p>
-          </div>
+          <h2 class="stage-title">场景对话</h2>
         </div>
         ${tabsHtml}
         <div class="dialogue-stage-body">${contentHtml}</div>
         <div class="stage-footer-cta">
           <button type="button" class="next-stage-btn" onclick="App.completeStageAndNext('dialogue', 'practice')">
-            对话听熟了，进入「闯关小测」 →
+            下一步：闯关小测 →
           </button>
         </div>
       </div>
@@ -1745,7 +1747,7 @@
         zh,
         answer,
         options,
-        hint: String(picked.c.particle_desc || '').replace(/^【[^】]+】\s*/, '') || `此处需要助词「${answer}」。`,
+        hint: GrammarDiagram.particleBrief(answer) || `此处需要助词「${answer}」。`,
         selected: null
       });
     }
@@ -1843,10 +1845,7 @@
     return `
       <div class="stage-card">
         <div class="stage-head">
-          <div>
-            <h2 class="stage-title">闯关小测</h2>
-            <p class="stage-subtitle">通过填空、拼句与翻卡巩固输出，全部取材自本课原句</p>
-          </div>
+          <h2 class="stage-title">闯关小测</h2>
         </div>
 
         <div class="sub-tabs" role="tablist">
@@ -2155,7 +2154,7 @@
 
           ${!flashcardState.revealed ? `
             <div class="fc-reveal-area">
-              <p class="fc-hint">先自己在脑中说出日语，再核对</p>
+              <p class="fc-hint">先自己说出日语，再核对</p>
               <button type="button" class="pill-btn is-primary fc-reveal-btn" onclick="App.revealFlashcard()">
                 显示日语答案
               </button>
