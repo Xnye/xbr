@@ -6,25 +6,25 @@
   <title>新标日 · 日语精学读本</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23ffffff'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
 
-  <!-- 异步加载现代日文/中文无衬线字体，避免国内网络超时阻塞首屏 -->
+  <!-- 异步加载现代字体（Noto Sans JP/SC + JetBrains Mono），避免国内网络超时阻塞首屏 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
   <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   </noscript>
 
-  <link rel="stylesheet" href="css/main.css?v=20261208b">
+  <link rel="stylesheet" href="css/main.css?v=20261209a">
 </head>
 <body class="theme-paper">
 
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-area" role="button" tabindex="0" data-kbd-click aria-label="打开课文目录" onclick="App.openDrawer()" title="切换课文">
-        <span class="brand-logo" aria-hidden="true">日</span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-title">新标日</span>
-        <span class="brand-lesson-pill" id="header_lesson_pill">第 1 课</span>
+        <span class="brand-lesson-pill" id="header_lesson_pill">L01</span>
       </div>
 
       <div class="nav-actions">
@@ -133,7 +133,7 @@
 
   <script src="js/romaji.js?v=20261208a"></script>
   <script src="js/tts.js?v=20261208a"></script>
-  <script src="js/diagram.js?v=20261208a"></script>
-  <script src="js/app.js?v=20261208b"></script>
+  <script src="js/diagram.js?v=20261209a"></script>
+  <script src="js/app.js?v=20261209b"></script>
 </body>
 </html>

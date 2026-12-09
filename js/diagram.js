@@ -1,14 +1,12 @@
 /**
- * diagram.js — 轻量交互式句子词块拆解引擎
+ * diagram.js — 轻量嵌套细线词块拆解引擎
  *
  * 设计原则：
- * 1. 把 13 种助词颜色收敛为 4 类语义角色：
- *    - topic  (话题 / 主语) : は, が, も
- *    - target (对象 / 时空) : を, に, で, へ, から, まで
- *    - link   (连接 / 修饰) : の, と, や, ので, のに
- *    - pred   (谓语 / 语气) : です, ます, ありません, か, よ, ね
- * 2. 不画占满半屏的巨字手术图和伪 Ø が 弧形箭头；
- *    直接把可点击词块行放进句子位置，点击任一词块展开底部轻解析卡。
+ * 1. 用「多层错位细底线 + 细框助词」表达句子嵌套，而不是用圆角盒子套盒子：
+ *    - 内层细线：贴在词块或修饰短语（如 駅[の]）正下方
+ *    - 外层细线：在从句（如 今日[は] 雨だ[から]）或完整短语（如 駅[の]外[に]）下方托起一条连贯细线
+ * 2. 4 类克制语义角色：topic（话题/主语）、target（对象/时空）、link（连接/修饰）、pred（谓语/语气）。
+ * 3. 点击任意词块，在句下用「左细竖线」展开白话解释，不占用左右边距。
  */
 
 const GrammarDiagram = (function () {
@@ -35,6 +33,9 @@ const GrammarDiagram = (function () {
     green: 'pred',
     slate: 'pred'
   };
+
+  const SUBORDINATE_PARTICLES = new Set(['から', 'ので', 'のに', 'けど', 'けれど', 'ながら']);
+  const SUBORDINATE_ENDINGS = ['たら', 'ても', 'でも', '前に', '後で', '時'];
 
   function roleForColor(color) {
     return COLOR_TO_ROLE[color] || 'none';
@@ -93,33 +94,52 @@ const GrammarDiagram = (function () {
       .replace(/\n/g, '<br>');
   }
 
-  /** 4 色轻量图例条，适合放在模块顶部一行展示。 */
   function renderLegendChips() {
     return `
       <div class="role-legend" aria-label="句子成分色标说明">
-        <span class="role-legend-item"><i class="role-dot role-topic"></i>话题·主语</span>
-        <span class="role-legend-item"><i class="role-dot role-target"></i>对象·时空</span>
-        <span class="role-legend-item"><i class="role-dot role-link"></i>连接·修饰</span>
-        <span class="role-legend-item"><i class="role-dot role-pred"></i>谓语·语气</span>
-        <span class="role-legend-tip">点击词块看详解</span>
+        <span class="role-legend-item"><i class="role-dot role-topic"></i>话题/主语</span>
+        <span class="role-legend-item"><i class="role-dot role-target"></i>对象/时空</span>
+        <span class="role-legend-item"><i class="role-dot role-link"></i>连接/修饰</span>
+        <span class="role-legend-item"><i class="role-dot role-pred"></i>谓语/语气</span>
+        <span class="role-legend-tip">双层底线 = 嵌套结构 · 点词看详解</span>
       </div>
     `;
   }
 
-  function buildChunkJpHtml(chunk, role) {
+  function renderUnitItem(u) {
+    if (u.type === 'box') {
+      const innerRole = roleForColor(u.color);
+      return `<span class="p-box role-${innerRole} is-inner">${esc(u.particle)}</span>`;
+    }
+    return u.kana ? `<ruby>${esc(u.kanji)}<rt>${esc(u.kana)}</rt></ruby>` : esc(u.kanji);
+  }
+
+  /**
+   * 构造词块内部的日文 HTML。
+   * 当 jp_units 内部含连接助词框（如 駅[の]外）时，把前面修饰语+连接框包进
+   * .u-inner-mod，在内层先画一道短细线，与外层整块的底线形成两层嵌套。
+   */
+  function buildChunkJpHtml(chunk, plainInspectorMode) {
     if (chunk.jp_units && chunk.jp_units.length) {
-      return chunk.jp_units.map(u => {
-        if (u.type === 'box') {
-          const innerRole = roleForColor(u.color);
-          return `<span class="role-pill role-${innerRole} is-inner">${esc(u.particle)}</span>`;
+      let lastBoxIdx = -1;
+      for (let i = chunk.jp_units.length - 1; i >= 0; i--) {
+        if (chunk.jp_units[i].type === 'box') {
+          lastBoxIdx = i;
+          break;
         }
-        return u.kana ? `<ruby>${esc(u.kanji)}<rt>${esc(u.kana)}</rt></ruby>` : esc(u.kanji);
-      }).join('');
+      }
+      if (!plainInspectorMode && lastBoxIdx >= 0 && lastBoxIdx < chunk.jp_units.length - 1) {
+        const innerRole = roleForColor(chunk.jp_units[lastBoxIdx].color) || 'link';
+        const modHtml = chunk.jp_units.slice(0, lastBoxIdx + 1).map(renderUnitItem).join('');
+        const headHtml = chunk.jp_units.slice(lastBoxIdx + 1).map(renderUnitItem).join('');
+        return `<span class="u-inner-mod role-${innerRole}">${modHtml}</span>${headHtml}`;
+      }
+      return chunk.jp_units.map(renderUnitItem).join('');
     }
     if (chunk.ruby_parts && chunk.ruby_parts.length) {
-      return chunk.ruby_parts.map(p => {
-        return p.kana ? `<ruby>${esc(p.kanji)}<rt>${esc(p.kana)}</rt></ruby>` : esc(p.kanji);
-      }).join('');
+      return chunk.ruby_parts.map(p =>
+        p.kana ? `<ruby>${esc(p.kanji)}<rt>${esc(p.kana)}</rt></ruby>` : esc(p.kanji)
+      ).join('');
     }
     if (chunk.ruby) {
       return `<ruby>${esc(chunk.text)}<rt>${esc(chunk.ruby)}</rt></ruby>`;
@@ -127,15 +147,22 @@ const GrammarDiagram = (function () {
     return esc(chunk.text);
   }
 
+  function chunkHasNestedMod(chunk) {
+    if (!chunk.jp_units || !chunk.jp_units.length) return false;
+    const idx = chunk.jp_units.findIndex(u => u.type === 'box');
+    return idx >= 0 && idx < chunk.jp_units.length - 1;
+  }
+
   function renderChunkChip(chunk, containerId) {
     const role = roleForChunk(chunk);
-    const jpHtml = buildChunkJpHtml(chunk, role);
+    const hasNested = chunkHasNestedMod(chunk);
+    const jpHtml = buildChunkJpHtml(chunk, false);
     const hasParticle = !!chunk.particle;
     const pRole = chunk.particle_color && chunk.particle_color !== 'none'
       ? roleForColor(chunk.particle_color)
       : role;
     const particleHtml = hasParticle
-      ? `<span class="role-pill role-${pRole}">${esc(chunk.particle)}</span>`
+      ? `<span class="p-box role-${pRole}">${esc(chunk.particle)}</span>`
       : '';
     const suffixHtml = chunk.suffix
       ? `<span class="chunk-suffix">${esc(chunk.suffix)}</span>`
@@ -143,41 +170,70 @@ const GrammarDiagram = (function () {
 
     const hasInnerBox = !!(chunk.jp_units && chunk.jp_units.some(u => u.type === 'box'));
     const inspectable = !!(chunk.gloss_main || chunk.particle_desc || chunk.gloss_sub || hasInnerBox);
-    const roleClass = role !== 'none' ? `has-role role-${role}` : 'role-none';
+    const effectiveRole = (role === 'none' && hasNested) ? 'link' : role;
+    const roleClass = effectiveRole !== 'none' ? `has-role role-${effectiveRole}` : 'role-none';
+    const nestedClass = hasNested ? 'has-nested-mod' : '';
 
     if (!inspectable) {
-      return `<span class="chunk-chip is-static ${roleClass}" lang="ja">${jpHtml}${particleHtml}${suffixHtml}</span>`;
+      return `<span class="u-chunk is-static ${roleClass} ${nestedClass}" lang="ja">${jpHtml}${particleHtml}${suffixHtml}</span>`;
     }
 
     return `
       <button type="button"
-              class="chunk-chip ${roleClass}"
+              class="u-chunk ${roleClass} ${nestedClass}"
               data-chunk-id="${esc(chunk.id)}"
               aria-expanded="false"
               onclick="GrammarDiagram.inspectChunk('${esc(containerId)}', '${esc(chunk.id)}', this)">
-        <span class="chunk-chip-jp" lang="ja">${jpHtml}${particleHtml}${suffixHtml}</span>
+        <span class="u-chunk-jp" lang="ja">${jpHtml}${particleHtml}${suffixHtml}</span>
       </button>
     `;
   }
 
-  function renderLiteralTokens(structure, containerId) {
+  function isSubordinateCloser(chunk) {
+    if (!chunk) return false;
+    if (SUBORDINATE_PARTICLES.has(chunk.particle)) return true;
+    const full = String(chunk.text || '') + String(chunk.particle || '');
+    return SUBORDINATE_ENDINGS.some(end => full.endsWith(end));
+  }
+
+  /**
+   * 识别从句边界，把同一个从句里的 2 个以上词块包进 .u-clause-group，
+   * 在内层词块细线下方再托起一道连贯细线（实现两层嵌套）。
+   */
+  function groupClauses(chunks) {
+    const groups = [];
+    let buf = [];
+    chunks.forEach((ch, idx) => {
+      buf.push(ch);
+      const hasMore = idx < chunks.length - 1;
+      if (hasMore && buf.length >= 2 && isSubordinateCloser(ch)) {
+        const r = roleForChunk(ch);
+        groups.push({
+          isClause: true,
+          role: r !== 'none' ? r : 'link',
+          chunks: buf
+        });
+        buf = [];
+      }
+    });
+    if (buf.length) {
+      groups.push({ isClause: false, chunks: buf });
+    }
+    return groups;
+  }
+
+  function renderLiteralTokens(structure) {
     if (!structure || !structure.length) return '';
     return structure.map((clauseObj, idx) => {
       const tokens = (clauseObj.tokens || []).map(tok => {
         const role = tok.underline ? roleForColor(tok.color) : 'none';
         const cls = role !== 'none' ? `lit-tok role-u-${role}` : 'lit-tok';
-        const target = tok.target_chunk ? `data-target-chunk="${esc(tok.target_chunk)}"` : '';
-        return `<span class="${cls}" ${target}>${esc(tok.text)}</span>`;
+        return `<span class="${cls}">${esc(tok.text)}</span>`;
       }).join(' ');
       return `<span class="lit-clause ${idx > 0 ? 'has-sep' : ''}">${tokens}</span>`;
     }).join('');
   }
 
-  /**
-   * 渲染行内可点击词块拆解视图。
-   * @param {Object} data exemplar 条目
-   * @param {Object} options { id, simple, compact }
-   */
   function renderInline(data, options = {}) {
     if (!data || !Array.isArray(data.chunks)) return '';
     const containerId = options.id || `dg_${data.id}`;
@@ -186,11 +242,18 @@ const GrammarDiagram = (function () {
     const hasLiteral = !isSimple && Array.isArray(data.literal_structure) && data.literal_structure.length > 0;
     const hasNote = !isSimple && !!data.cognitive_note;
 
+    const groups = groupClauses(data.chunks);
+    const flowHtml = groups.map(g => {
+      const inner = g.chunks.map(ch => renderChunkChip(ch, containerId)).join('');
+      if (g.isClause) {
+        return `<span class="u-clause-group role-${g.role}">${inner}</span>`;
+      }
+      return inner;
+    }).join('');
+
     return `
       <div class="inline-diagram ${isSimple ? 'is-simple' : ''}" id="${esc(containerId)}" data-diagram-id="${esc(data.id)}">
-        <div class="chunk-flow" lang="ja">
-          ${data.chunks.map(ch => renderChunkChip(ch, containerId)).join('')}
-        </div>
+        <div class="chunk-flow" lang="ja">${flowHtml}</div>
 
         <div class="chunk-inspector" id="${esc(containerId)}_inspector" hidden></div>
 
@@ -223,7 +286,7 @@ const GrammarDiagram = (function () {
           ${hasLiteral ? `
             <div class="diagram-subpanel is-literal" id="${esc(containerId)}_panel_literal" hidden>
               <span class="subpanel-tag">语序直译</span>
-              <span class="literal-inline-flow">${renderLiteralTokens(data.literal_structure, containerId)}</span>
+              <span class="literal-inline-flow">${renderLiteralTokens(data.literal_structure)}</span>
             </div>
           ` : ''}
           ${hasNote ? `
@@ -246,7 +309,7 @@ const GrammarDiagram = (function () {
     if (!container || !inspector) return;
 
     const alreadyActive = btn && btn.classList.contains('is-active');
-    container.querySelectorAll('.chunk-chip.is-active').forEach(el => {
+    container.querySelectorAll('.u-chunk.is-active').forEach(el => {
       el.classList.remove('is-active');
       el.setAttribute('aria-expanded', 'false');
     });
@@ -254,6 +317,7 @@ const GrammarDiagram = (function () {
     if (alreadyActive) {
       inspector.hidden = true;
       inspector.innerHTML = '';
+      inspector.className = 'chunk-inspector';
       return;
     }
 
@@ -268,7 +332,8 @@ const GrammarDiagram = (function () {
     }
 
     const role = roleForChunk(chunk);
-    const roleInfo = ROLE_META[role] || ROLE_META.none;
+    const effectiveRole = (role === 'none' && chunkHasNestedMod(chunk)) ? 'link' : role;
+    const roleInfo = ROLE_META[effectiveRole] || ROLE_META.none;
     const posLabel = humanizePos(chunk.gloss_sub);
     const innerBoxes = (chunk.jp_units || []).filter(u => u.type === 'box');
 
@@ -276,11 +341,11 @@ const GrammarDiagram = (function () {
     if (chunk.particle) {
       const pRole = chunk.particle_color && chunk.particle_color !== 'none'
         ? roleForColor(chunk.particle_color)
-        : role;
+        : effectiveRole;
       const pDesc = String(chunk.particle_desc || '').replace(/^【[^】]+】\s*/, '');
       particleHtml = `
         <div class="inspector-particle">
-          <span class="role-pill role-${pRole}">${esc(chunk.particle)}</span>
+          <span class="p-box role-${pRole}">${esc(chunk.particle)}</span>
           <span class="inspector-p-name">${esc(chunk.particle_name || roleInfo.label)}</span>
           ${pDesc ? `<span class="inspector-p-desc">${esc(pDesc)}</span>` : ''}
         </div>
@@ -291,7 +356,7 @@ const GrammarDiagram = (function () {
         const pDesc = String(u.desc || '').replace(/^【[^】]+】\s*/, '');
         return `
           <div class="inspector-particle">
-            <span class="role-pill role-${pRole}">${esc(u.particle)}</span>
+            <span class="p-box role-${pRole}">${esc(u.particle)}</span>
             <span class="inspector-p-name">${esc(u.name || '连体修饰')}</span>
             ${pDesc ? `<span class="inspector-p-desc">${esc(pDesc)}</span>` : ''}
           </div>
@@ -299,12 +364,13 @@ const GrammarDiagram = (function () {
       }).join('');
     }
 
+    inspector.className = `chunk-inspector role-${effectiveRole}`;
     inspector.innerHTML = `
       <div class="inspector-head">
-        <span class="inspector-word" lang="ja">${buildChunkJpHtml(chunk, role)}${chunk.particle ? `<span class="inspector-join">+</span><span class="role-pill role-${role}">${esc(chunk.particle)}</span>` : ''}</span>
+        <span class="inspector-word" lang="ja">${buildChunkJpHtml(chunk, true)}${chunk.particle ? `<span class="inspector-join">+</span><span class="p-box role-${effectiveRole}">${esc(chunk.particle)}</span>` : ''}</span>
         ${chunk.gloss_main ? `<span class="inspector-gloss">${esc(chunk.gloss_main)}</span>` : ''}
         ${posLabel ? `<span class="inspector-pos">${esc(posLabel)}</span>` : ''}
-        ${role !== 'none' ? `<span class="inspector-role-tag role-${role}">${esc(roleInfo.short)}</span>` : ''}
+        ${effectiveRole !== 'none' ? `<span class="inspector-role-tag role-${effectiveRole}">${esc(roleInfo.short)}</span>` : ''}
       </div>
       ${particleHtml}
     `;
@@ -330,16 +396,16 @@ const GrammarDiagram = (function () {
   function updateAllArrows() {}
 
   return {
-    render: render,
-    renderInline: renderInline,
-    renderLegendChips: renderLegendChips,
-    inspectChunk: inspectChunk,
-    togglePanel: togglePanel,
-    roleForColor: roleForColor,
-    roleForChunk: roleForChunk,
-    humanizePos: humanizePos,
-    updateArrows: updateArrows,
-    updateAllArrows: updateAllArrows
+    render,
+    renderInline,
+    renderLegendChips,
+    inspectChunk,
+    togglePanel,
+    roleForColor,
+    roleForChunk,
+    humanizePos,
+    updateArrows,
+    updateAllArrows
   };
 })();
 

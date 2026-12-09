@@ -40,10 +40,10 @@
   const KNOWN_WORDS_KEY = 'xbr_known_words';
 
   const STAGES = [
-    { key: 'vocab',    num: '1', label: '词汇预热' },
-    { key: 'patterns', num: '2', label: '句型精讲' },
-    { key: 'dialogue', num: '3', label: '场景对话' },
-    { key: 'practice', num: '4', label: '闯关小测' }
+    { key: 'vocab',    num: '01', label: '词汇预热', short: '词汇' },
+    { key: 'patterns', num: '02', label: '句型精讲', short: '句型' },
+    { key: 'dialogue', num: '03', label: '场景对话', short: '对话' },
+    { key: 'practice', num: '04', label: '闯关小测', short: '小测' }
   ];
 
   // ---------------- 基础工具 ----------------
@@ -250,7 +250,7 @@
     const textEl = document.getElementById('course_progress_text');
     if (textEl) textEl.textContent = `已学 ${done}/48`;
     const lessonPill = document.getElementById('header_lesson_pill');
-    if (lessonPill) lessonPill.textContent = `第 ${currentLessonNum} 课`;
+    if (lessonPill) lessonPill.textContent = `L${String(currentLessonNum).padStart(2, '0')}`;
 
     const drawerProg = document.getElementById('drawer_progress');
     if (drawerProg) {
@@ -742,22 +742,22 @@
       <section class="lesson-hero">
         <div class="hero-top-row">
           <div class="hero-badges">
-            <span class="lesson-num-pill">第 ${lesson.number} 课 / 48</span>
+            <span class="lesson-num-pill">L${String(lesson.number).padStart(2, '0')} / 48</span>
             <button type="button" class="done-toggle-pill ${done ? 'is-done' : ''}"
                     onclick="App.toggleLessonDone(${num}, this)">
-              ${done ? '✓ 已掌握' : '标记已学'}
+              ${done ? '✓ 已学' : '标记已学'}
             </button>
           </div>
           <div class="hero-nav-btns">
-            ${num > 1 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num - 1})">← 上一课</button>` : ''}
-            ${num < 48 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num + 1})">下一课 →</button>` : ''}
+            ${num > 1 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num - 1})">‹ 上一课</button>` : ''}
+            ${num < 48 ? `<button type="button" class="hero-nav-btn" onclick="App.selectLesson(${num + 1})">下一课 ›</button>` : ''}
           </div>
         </div>
         <h1 class="chapter-title jp-text" lang="ja">${lesson.title_ruby || esc(lesson.title_clean)}</h1>
         <div class="chapter-romaji">${esc(romajiForLessonTitle(lesson))}</div>
         ${opener.takeaway ? `
           <div class="lesson-goal">
-            <span class="goal-badge">本课目标</span>
+            <span class="goal-badge">目标</span>
             <p class="goal-text">${esc(opener.takeaway)}</p>
           </div>
         ` : ''}
@@ -776,14 +776,16 @@
                       data-stage="${st.key}"
                       onclick="App.switchStage('${st.key}')">
                 <span class="stage-num">${isVisited && !isActive ? '✓' : st.num}</span>
-                <span class="stage-label">${st.label}</span>
+                <span class="stage-label-full">${st.label}</span>
+                <span class="stage-label-short">${st.short}</span>
               </button>
             `;
           }).join('')}
         </nav>
         <button type="button" class="pace-mode-btn" onclick="App.togglePaceMode()"
-                aria-pressed="${paceMode === 'full' ? 'true' : 'false'}">
-          ${paceMode === 'full' ? '切换单步专注' : '展开全课'}
+                aria-pressed="${paceMode === 'full' ? 'true' : 'false'}"
+                title="${paceMode === 'full' ? '切换单步专注' : '展开全课'}">
+          ${paceMode === 'full' ? '单步' : '全课'}
         </button>
       </div>
     `;
